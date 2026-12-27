@@ -1,0 +1,13 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+*.log
+*.pid
+
+# 分类器运行期缓存与结果（按需重建；已保存的分类结论在 data/etfs.sqlite）
+classifier/cache/
+classifier/results/
+classifier/evidence/

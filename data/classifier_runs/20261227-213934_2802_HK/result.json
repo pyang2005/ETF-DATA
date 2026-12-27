@@ -1,0 +1,129 @@
+{
+  "ticker": "2802",
+  "resolved_ticker": null,
+  "is_etf": true,
+  "exchange": "Hong Kong Stock Exchange (HKEX)",
+  "name": "CSOP HSCEI Covered Call Active ETF",
+  "isin": "HK0001226486",
+  "issuer": "CSOP Asset Management Limited",
+  "product_url": "https://www.csopasset.com/en/products/hk-hcecc",
+  "holdings": {
+    "as_of": "2026-11-30",
+    "source_url": "https://www.csopasset.com/tc/products/hk-hcecc",
+    "total": 54,
+    "items": [
+      {
+        "rank": 1,
+        "name": "建設銀行",
+        "ticker": "939 HK",
+        "asset_class": null,
+        "weight": 8.5
+      },
+      {
+        "rank": 2,
+        "name": "阿里巴巴",
+        "ticker": "9988 HK",
+        "asset_class": null,
+        "weight": 6.5
+      },
+      {
+        "rank": 3,
+        "name": "騰訊控股",
+        "ticker": "700 HK",
+        "asset_class": null,
+        "weight": 6.5
+      },
+      {
+        "rank": 4,
+        "name": "工商銀行",
+        "ticker": "1398 HK",
+        "asset_class": null,
+        "weight": 5.7
+      },
+      {
+        "rank": 5,
+        "name": "小米集團",
+        "ticker": "1810 HK",
+        "asset_class": null,
+        "weight": 4.4
+      },
+      {
+        "rank": 6,
+        "name": "中國移動",
+        "ticker": "941 HK",
+        "asset_class": null,
+        "weight": 4.4
+      },
+      {
+        "rank": 7,
+        "name": "中國銀行",
+        "ticker": "3988 HK",
+        "asset_class": null,
+        "weight": 3.9
+      }
+    ],
+    "note": "Partial: official product-page holdings table (All Holdings, total records 54, as of 30 Nov 2026) could only be captured down to rank 7 because the page body was truncated; weights copied verbatim from the 比重(%) column"
+  },
+  "dimensions": {
+    "underlying_type": "Index",
+    "underlying_subtype": "Tracking Index",
+    "tracking_target": "None",
+    "underlying_detail": "Hang Seng China Enterprises Index (HSCEI) constituent equities (active selection, covered-call overlay)",
+    "holding_categories": [
+      "Stocks",
+      "Option",
+      "Future"
+    ],
+    "asset_class": "Equities",
+    "management_method": "Active-Discretionary",
+    "management_type": "Active",
+    "decision_method": "Discretionary",
+    "underlying_components": [],
+    "asset_classes": [
+      "Equities"
+    ],
+    "mixed_tags": []
+  },
+  "strategy": {
+    "strategy": "Covered Call",
+    "leverage": "1x",
+    "direction": "Long",
+    "replication_method": "Physical",
+    "currency_hedged": false,
+    "reset_frequency": "None",
+    "holdings_as_of": "2026-11-30",
+    "exposure_region": "China"
+  },
+  "evidence_check": {
+    "total": 15,
+    "exact": 14,
+    "partial": 0,
+    "not_found": 0,
+    "search_exact": 1,
+    "search_partial": 0,
+    "search_only": 0,
+    "no_cache": 0
+  },
+  "confidence": 0.7,
+  "missing_reason": "Holdings rows limited to ranks 1-7 of 54 because the official product-page body was truncated before the full 'All Holdings' table; futures evidence comes from the official HKEXnews semi-annual report's investment portfolio (as at 30 June 2026) since the product page only displayed the written-call option table. Note: code 2802 on HKEX was previously iShares MSCI Emerging Asia Index ETF (delisted) and is now this CSOP active covered-call ETF.",
+  "meta": {
+    "model": "deepseek-flash",
+    "schema_version": "2026-12-27.16",
+    "run_id": null,
+    "market_hint": "HK",
+    "searches": 6,
+    "fetches": 4,
+    "api_searches": 6,
+    "api_fetches": 4,
+    "elapsed_s": 106.4,
+    "classified_at": "2026-12-27 21:39:34",
+    "evidence_file": "evidence/2802_HK.json"
+  },
+  "review_status": "yellow",
+  "review_flags": [
+    "持仓证据来自截断长报告（>12000字符，已摘录持仓段，请复核报告后部）",
+    "1 条仅命中搜索缓存（未抓取正文）",
+    "missing_reason 非空",
+    "置信度低 (0.7)"
+  ]
+}

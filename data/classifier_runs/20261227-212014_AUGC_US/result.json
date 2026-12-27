@@ -1,0 +1,119 @@
+{
+  "ticker": "AUGC",
+  "resolved_ticker": null,
+  "is_etf": true,
+  "exchange": "Cboe BZX Exchange, Inc.",
+  "name": "Corgi U.S. Equities 10% Structured Buffer ETF - August Series",
+  "isin": "US2189465808",
+  "issuer": "Corgi Strategies, LLC (Corgi ETF Trust I)",
+  "product_url": "https://corgiinvest.com/augc",
+  "holdings": {
+    "as_of": "2026-12-24",
+    "source_url": "https://corgiinvest.com/augc",
+    "total": 6,
+    "items": [
+      {
+        "rank": 1,
+        "name": "SPY 07/30/2027 151.53 C (Purchased FLEX call)",
+        "ticker": null,
+        "asset_class": "Derivative",
+        "weight": 84.78
+      },
+      {
+        "rank": 2,
+        "name": "Cash & Cash Equivalents (Incl. U.S. Treasuries)",
+        "ticker": null,
+        "asset_class": "Cash",
+        "weight": 11.7
+      },
+      {
+        "rank": 3,
+        "name": "SPY 07/30/2027 757.67 P (Purchased FLEX put)",
+        "ticker": null,
+        "asset_class": "Derivative",
+        "weight": 5.12
+      },
+      {
+        "rank": 4,
+        "name": "Cash & Cash Equivalents (Incl. U.S. Treasuries)",
+        "ticker": null,
+        "asset_class": "Cash",
+        "weight": 0.96
+      },
+      {
+        "rank": 5,
+        "name": "SPY 07/30/2027 894.05 C (Written FLEX call)",
+        "ticker": null,
+        "asset_class": "Derivative",
+        "weight": -0.17
+      },
+      {
+        "rank": 6,
+        "name": "SPY 07/30/2027 681.9 P (Written FLEX put)",
+        "ticker": null,
+        "asset_class": "Derivative",
+        "weight": -2.39
+      }
+    ],
+    "note": "All 6 rows of the official holdings table on the product page (FLEX Options · As of Dec 24, 2026); no direct stock holdings. Weights as published (written options negative)."
+  },
+  "dimensions": {
+    "underlying_type": "Index",
+    "underlying_subtype": "Tracking Index",
+    "tracking_target": "None",
+    "underlying_detail": "S&P 500 Index (price return of SPDR S&P 500 ETF Trust (SPY), obtained synthetically via FLEX Options; upside capped at 18.00% and first 10% of losses buffered over the annual outcome period, so returns do not 100% track the index)",
+    "holding_categories": [
+      "Option"
+    ],
+    "asset_class": "Equities",
+    "management_method": "Active-Systematic",
+    "management_type": "Active",
+    "decision_method": "Systematic",
+    "underlying_components": [],
+    "asset_classes": [
+      "Equities"
+    ],
+    "mixed_tags": []
+  },
+  "strategy": {
+    "strategy": "Buffer",
+    "leverage": "1x",
+    "direction": "Long",
+    "replication_method": "Synthetic",
+    "currency_hedged": false,
+    "reset_frequency": "None",
+    "holdings_as_of": "2026-12-24",
+    "exposure_region": "US"
+  },
+  "evidence_check": {
+    "total": 24,
+    "exact": 24,
+    "partial": 0,
+    "not_found": 0,
+    "search_exact": 0,
+    "search_partial": 0,
+    "search_only": 0,
+    "no_cache": 0
+  },
+  "confidence": 0.86,
+  "missing_reason": null,
+  "meta": {
+    "model": "deepseek-flash",
+    "schema_version": "2026-12-27.16",
+    "run_id": null,
+    "market_hint": "US",
+    "searches": 5,
+    "fetches": 2,
+    "api_searches": 5,
+    "api_fetches": 2,
+    "elapsed_s": 94.7,
+    "classified_at": "2026-12-27 21:20:14",
+    "evidence_file": "evidence/AUGC_US.json"
+  },
+  "review_status": "yellow",
+  "review_flags": [
+    "核心维度含非官方来源",
+    "holdings.source_url 非官方来源",
+    "持仓证据来自截断长报告（>12000字符，已摘录持仓段，请复核报告后部）"
+  ]
+}

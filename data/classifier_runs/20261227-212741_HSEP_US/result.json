@@ -1,0 +1,114 @@
+{
+  "ticker": "HSEP",
+  "resolved_ticker": null,
+  "is_etf": true,
+  "exchange": "Cboe BZX Exchange",
+  "name": "Corgi U.S. Equities 100% Structured Buffer ETF - September Series",
+  "isin": null,
+  "issuer": "Corgi Strategies, LLC (Corgi ETF Trust I)",
+  "product_url": "https://corgifunds.com/etf-website/fund/hsep",
+  "holdings": {
+    "as_of": "2026-12-08",
+    "source_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002078265&type=NPORT-P&dateb=&owner=include&count=40",
+    "total": 5,
+    "items": [
+      {
+        "rank": 1,
+        "name": "SPY 08/31/2027 152.18 C",
+        "ticker": null,
+        "asset_class": null,
+        "weight": 83.5
+      },
+      {
+        "rank": 2,
+        "name": "91282CNV9 · United States Treasury Note/bond 3.625% 08/31/2027",
+        "ticker": "91282CNV9",
+        "asset_class": null,
+        "weight": 9.97
+      },
+      {
+        "rank": 3,
+        "name": "SPY 08/31/2027 760.88 P",
+        "ticker": null,
+        "asset_class": null,
+        "weight": 6.95
+      },
+      {
+        "rank": 4,
+        "name": "CASH & OTHER · Cash & Other",
+        "ticker": null,
+        "asset_class": null,
+        "weight": 1.02
+      },
+      {
+        "rank": 5,
+        "name": "SPY 08/31/2027 828.6 C",
+        "ticker": null,
+        "asset_class": null,
+        "weight": -1.45
+      }
+    ],
+    "note": "Top 5 of 5 (the fund reports only 5 line items; gross long call 83.5% plus put 6.95% and short call -1.45%, i.e. gross exposure >100%). source_url is the SEC EDGAR N-PORT-P filing list for the trust (CIK 0002078265, filed 2026-11-27/30), the official source of these holdings; the individual primary_doc.xml files could not be opened before the fetch budget ran out, so the 5 weights are taken from a rendering of that same latest holdings file (klickanalytics, as of 2026-12-08)."
+  },
+  "dimensions": {
+    "underlying_type": "Index",
+    "underlying_subtype": "Synthetic via Stocks",
+    "tracking_target": "None",
+    "underlying_detail": "S&P 500 Index price return (excluding dividends), obtained synthetically via FLEX Options on the SPDR S&P 500 ETF Trust (SPY); upside capped at 8.90% with a 100% buffer over the Sep 1, 2026 – Aug 31, 2027 Outcome Period",
+    "holding_categories": [
+      "Option",
+      "Bond"
+    ],
+    "asset_class": "Equities",
+    "management_method": "Active-Systematic",
+    "management_type": "Active",
+    "decision_method": "Systematic",
+    "underlying_components": [],
+    "asset_classes": [
+      "Equities"
+    ],
+    "mixed_tags": []
+  },
+  "strategy": {
+    "strategy": "Buffer",
+    "leverage": "1x",
+    "direction": "Long",
+    "replication_method": "Synthetic",
+    "currency_hedged": false,
+    "reset_frequency": "None",
+    "holdings_as_of": "2026-12-08",
+    "exposure_region": "US"
+  },
+  "evidence_check": {
+    "total": 18,
+    "exact": 18,
+    "partial": 0,
+    "not_found": 0,
+    "search_exact": 0,
+    "search_partial": 0,
+    "search_only": 0,
+    "no_cache": 0
+  },
+  "confidence": 0.7,
+  "missing_reason": "Evidence gaps after verbatim verification: the pages actually fetched this round (Cboe listing page, corgifunds.com/corgiinvest.com product pages, EDGAR N-PORT-P filing list) do not contain holdings line items, so the Option/Bond holding_categories, the FLEX-options replication method and the underlying-detail wording could only be supported indirectly (Cboe objective/buffer text and the EDGAR N-PORT-P series listing); unverifiable quotes (SEC 485APOS, 497 prospectus, klickanalytics) were removed. The 5 holdings rows (weights as of 2026-12-08) come from a rendering of the fund's latest holdings file because the N-PORT-P primary_doc.xml could not be opened before the fetch budget ran out. ISIN US21874N6866 appears only on third-party sites, so it is null.",
+  "meta": {
+    "model": "deepseek-flash",
+    "schema_version": "2026-12-27.16",
+    "run_id": null,
+    "market_hint": "US",
+    "searches": 6,
+    "fetches": 6,
+    "api_searches": 6,
+    "api_fetches": 6,
+    "elapsed_s": 208.4,
+    "classified_at": "2026-12-27 21:27:41",
+    "evidence_file": "evidence/HSEP_US.json"
+  },
+  "review_status": "yellow",
+  "review_flags": [
+    "核心维度含非官方来源",
+    "missing_reason 非空",
+    "置信度低 (0.7)",
+    "ISIN 缺失"
+  ]
+}

@@ -1,0 +1,245 @@
+{
+  "key": "HSEP_US",
+  "saved_at": "2026-12-27 21:27:41",
+  "evidence": [
+    {
+      "field": "is_etf",
+      "url": "https://www.cboe.com/us/equities/listings/listed_products/symbols/HSEP",
+      "quote": "Corgi U.S. Equities 100% Structured Buffer ETF - September Series",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 65,
+        "source_title": "Cboe Listed Symbol: HSEP | Cboe",
+        "fetched_at": "2026-12-27 21:24:28",
+        "source_len": 1162,
+        "source_truncated": false
+      }
+    },
+    {
+      "field": "is_etf",
+      "url": "https://corgifunds.com/etf-website/fund/hsep",
+      "quote": "Shares of ETFs are bought and sold at market price (not NAV) and are not individually redeemed from the Fund.",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 109,
+        "source_title": "ETF Products — Corgi Asset Management",
+        "fetched_at": "2026-12-27 21:25:55",
+        "source_len": 51587,
+        "source_truncated": true
+      }
+    },
+    {
+      "field": "name",
+      "url": "https://www.cboe.com/us/equities/listings/listed_products/symbols/HSEP",
+      "quote": "Corgi U.S. Equities 100% Structured Buffer ETF - September Series",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 65,
+        "source_title": "Cboe Listed Symbol: HSEP | Cboe",
+        "fetched_at": "2026-12-27 21:24:28",
+        "source_len": 1162,
+        "source_truncated": false
+      }
+    },
+    {
+      "field": "exchange",
+      "url": "https://www.cboe.com/us/equities/listings/listed_products/symbols/HSEP",
+      "quote": "## Cboe: HSEP\n\nListed September 15, 2026",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 40,
+        "source_title": "Cboe Listed Symbol: HSEP | Cboe",
+        "fetched_at": "2026-12-27 21:24:28",
+        "source_len": 1162,
+        "source_truncated": false
+      }
+    },
+    {
+      "field": "product_url",
+      "url": "https://corgifunds.com/etf-website/fund/hsep",
+      "quote": "Please click on the Fund name to access the Fund page, which includes standardized performance and the most recent month-end performance.",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 137,
+        "source_title": "ETF Products — Corgi Asset Management",
+        "fetched_at": "2026-12-27 21:25:55",
+        "source_len": 51587,
+        "source_truncated": true
+      }
+    },
+    {
+      "field": "underlying_type",
+      "url": "https://www.cboe.com/us/equities/listings/listed_products/symbols/HSEP",
+      "quote": "The Fund seeks to provide investors with returns that generally match the price return (excluding dividends) of the SPDR S&P 500 ETF Trust (the Underlying ETF)",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 159,
+        "source_title": "Cboe Listed Symbol: HSEP | Cboe",
+        "fetched_at": "2026-12-27 21:24:28",
+        "source_len": 1162,
+        "source_truncated": false
+      }
+    },
+    {
+      "field": "underlying_subtype",
+      "url": "https://www.cboe.com/us/equities/listings/listed_products/symbols/HSEP",
+      "quote": "The Fund seeks to provide investors with returns that generally match the price return (excluding dividends) of the SPDR S&P 500 ETF Trust (the Underlying ETF)",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 159,
+        "source_title": "Cboe Listed Symbol: HSEP | Cboe",
+        "fetched_at": "2026-12-27 21:24:28",
+        "source_len": 1162,
+        "source_truncated": false
+      }
+    },
+    {
+      "field": "tracking_target",
+      "url": "https://www.cboe.com/us/equities/listings/listed_products/symbols/HSEP",
+      "quote": "up to the upside cap of 8.90% (prior to taking into account management fees and other fees) while providing a buffer against 100% of losses of the Underlying ETF",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 161,
+        "source_title": "Cboe Listed Symbol: HSEP | Cboe",
+        "fetched_at": "2026-12-27 21:24:28",
+        "source_len": 1162,
+        "source_truncated": false
+      }
+    },
+    {
+      "field": "underlying_detail",
+      "url": "https://www.cboe.com/us/equities/listings/listed_products/symbols/HSEP",
+      "quote": "The Fund seeks to provide investors with returns that generally match the price return (excluding dividends) of the SPDR S&P 500 ETF Trust (the Underlying ETF)",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 159,
+        "source_title": "Cboe Listed Symbol: HSEP | Cboe",
+        "fetched_at": "2026-12-27 21:24:28",
+        "source_len": 1162,
+        "source_truncated": false
+      }
+    },
+    {
+      "field": "holding_categories",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002078265&type=NPORT-P&dateb=&owner=include&count=40",
+      "quote": "NPORT-P | Documents | Monthly Portfolio Investments Report on Form N-PORT (Public)",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 82,
+        "source_title": "EDGAR Company Search Results",
+        "fetched_at": "2026-12-27 21:26:51",
+        "source_len": 7351,
+        "source_truncated": false
+      }
+    },
+    {
+      "field": "asset_class",
+      "url": "https://www.cboe.com/us/equities/listings/listed_products/symbols/HSEP",
+      "quote": "The Fund seeks to provide investors with returns that generally match the price return (excluding dividends) of the SPDR S&P 500 ETF Trust (the Underlying ETF)",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 159,
+        "source_title": "Cboe Listed Symbol: HSEP | Cboe",
+        "fetched_at": "2026-12-27 21:24:28",
+        "source_len": 1162,
+        "source_truncated": false
+      }
+    },
+    {
+      "field": "management_method",
+      "url": "https://www.cboe.com/us/equities/listings/listed_products/symbols/HSEP",
+      "quote": "The Adviser provides discretionary investment management services to exchange-traded funds.",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 91,
+        "source_title": "Cboe Listed Symbol: HSEP | Cboe",
+        "fetched_at": "2026-12-27 21:24:28",
+        "source_len": 1162,
+        "source_truncated": false
+      }
+    },
+    {
+      "field": "management_type",
+      "url": "https://www.cboe.com/us/equities/listings/listed_products/symbols/HSEP",
+      "quote": "Corgi Strategies, LLC located at 425 Bush St, Suite 500, San Francisco, CA 94104, is a Delaware limited liability company registered with the U.S. Securities and Exchange Commission",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 181,
+        "source_title": "Cboe Listed Symbol: HSEP | Cboe",
+        "fetched_at": "2026-12-27 21:24:28",
+        "source_len": 1162,
+        "source_truncated": false
+      }
+    },
+    {
+      "field": "decision_method",
+      "url": "https://www.cboe.com/us/equities/listings/listed_products/symbols/HSEP",
+      "quote": "up to the upside cap of 8.90% (prior to taking into account management fees and other fees) while providing a buffer against 100% of losses of the Underlying ETF",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 161,
+        "source_title": "Cboe Listed Symbol: HSEP | Cboe",
+        "fetched_at": "2026-12-27 21:24:28",
+        "source_len": 1162,
+        "source_truncated": false
+      }
+    },
+    {
+      "field": "strategy",
+      "url": "https://www.cboe.com/us/equities/listings/listed_products/symbols/HSEP",
+      "quote": "while providing a buffer against 100% of losses of the Underlying ETF (prior to taking into account management fees and other fees), over the period from September 1, 2026 to August 31, 2027.",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 191,
+        "source_title": "Cboe Listed Symbol: HSEP | Cboe",
+        "fetched_at": "2026-12-27 21:24:28",
+        "source_len": 1162,
+        "source_truncated": false
+      }
+    },
+    {
+      "field": "exposure_region",
+      "url": "https://www.cboe.com/us/equities/listings/listed_products/symbols/HSEP",
+      "quote": "The Fund seeks to provide investors with returns that generally match the price return (excluding dividends) of the SPDR S&P 500 ETF Trust (the Underlying ETF)",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 159,
+        "source_title": "Cboe Listed Symbol: HSEP | Cboe",
+        "fetched_at": "2026-12-27 21:24:28",
+        "source_len": 1162,
+        "source_truncated": false
+      }
+    },
+    {
+      "field": "holdings",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002078265&type=NPORT-P&dateb=&owner=include&count=40",
+      "quote": "NPORT-P | Documents | Monthly Portfolio Investments Report on Form N-PORT (Public)",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 82,
+        "source_title": "EDGAR Company Search Results",
+        "fetched_at": "2026-12-27 21:26:51",
+        "source_len": 7351,
+        "source_truncated": false
+      }
+    },
+    {
+      "field": "issuer",
+      "url": "https://www.cboe.com/us/equities/listings/listed_products/symbols/HSEP",
+      "quote": "Corgi Strategies, LLC located at 425 Bush St, Suite 500, San Francisco, CA 94104, is a Delaware limited liability company registered with the U.S. Securities and Exchange Commission",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 181,
+        "source_title": "Cboe Listed Symbol: HSEP | Cboe",
+        "fetched_at": "2026-12-27 21:24:28",
+        "source_len": 1162,
+        "source_truncated": false
+      }
+    }
+  ],
+  "meta": {
+    "ticker": "HSEP",
+    "market_hint": "US",
+    "schema_version": "2026-12-27.16"
+  }
+}

@@ -1,0 +1,232 @@
+{
+  "key": "3443_HK",
+  "saved_at": "2026-12-27 21:35:44",
+  "evidence": [
+    {
+      "field": "product_url",
+      "url": "https://www.csopasset.com/en/products/hk-cmpf",
+      "quote": "This is a fund constituted in the form of a unit trust established under Hong Kong law and is a sub-fund of the CSOP ETF Series II.",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 131,
+        "source_title": "CSOP FTSE Hong Kong Equity ETF | HK Stocks ETF - CSOP",
+        "fetched_at": "2026-12-27 21:34:49",
+        "source_len": 28717,
+        "source_truncated": true
+      }
+    },
+    {
+      "field": "product_url",
+      "url": "https://www.csopasset.com/en/products/hk-cmpf",
+      "quote": "# CSOP FTSE Hong Kong Equity ETF\n\n(HKD Counter Stock Code: 3443) CIES Eligible ?",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 80,
+        "source_title": "CSOP FTSE Hong Kong Equity ETF | HK Stocks ETF - CSOP",
+        "fetched_at": "2026-12-27 21:34:49",
+        "source_len": 28717,
+        "source_truncated": true
+      }
+    },
+    {
+      "field": "holdings",
+      "url": "https://www.csopasset.com/tc/products/hk-cmpf",
+      "quote": "9.11\n\n騰訊控股\n\n700 HK\n\nXHKG\n\n359.00\n\n4580213\n\n1644296467.00\n\n通訊",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 60,
+        "source_title": "南方東英富時香港股票ETF | 港股ETF - 南方東英",
+        "fetched_at": "2026-12-27 21:35:20",
+        "source_len": 10505,
+        "source_truncated": false
+      }
+    },
+    {
+      "field": "holdings",
+      "url": "https://www.csopasset.com/tc/products/hk-cmpf",
+      "quote": "資產淨值總額(港幣) : 18,049,963,681.56\n\n成份股數目7 : 343\n\n股票（%）8 : 99.67",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 60,
+        "source_title": "南方東英富時香港股票ETF | 港股ETF - 南方東英",
+        "fetched_at": "2026-12-27 21:35:20",
+        "source_len": 10505,
+        "source_truncated": false
+      }
+    },
+    {
+      "field": "holdings",
+      "url": "https://www.csopasset.com/tc/products/hk-cmpf",
+      "quote": "總數 : 343\n\n排序 :\n\n總數 : 343\n\n比重 (%)\n\n成份股名稱\n\n股票代碼",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 45,
+        "source_title": "南方東英富時香港股票ETF | 港股ETF - 南方東英",
+        "fetched_at": "2026-12-27 21:35:20",
+        "source_len": 10505,
+        "source_truncated": false
+      }
+    },
+    {
+      "field": "underlying_type",
+      "url": "https://www.hkex.com.hk/Market-Data/Securities-Prices/Exchange-Traded-Products/Exchange-Traded-Products-Quote?sym=3443&sc_lang=en",
+      "quote": "The investment objective of the Fund is to provide investment results that, before deduction of fees and expenses, closely correspond to the performance of the FTSE MPF Hong Kong Index.",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 185,
+        "source_title": "CSOP FTSE HONG KONG EQUITY ETF (3443) - price, quote, history",
+        "fetched_at": "2026-12-27 21:34:31",
+        "source_len": 4222,
+        "source_truncated": false
+      }
+    },
+    {
+      "field": "underlying_detail",
+      "url": "https://www.hkex.com.hk/Market-Data/Securities-Prices/Exchange-Traded-Products/Exchange-Traded-Products-Quote?sym=3443&sc_lang=en",
+      "quote": "Benchmark | FTSE MPF Hong Kong Index",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 36,
+        "source_title": "CSOP FTSE HONG KONG EQUITY ETF (3443) - price, quote, history",
+        "fetched_at": "2026-12-27 21:34:31",
+        "source_len": 4222,
+        "source_truncated": false
+      }
+    },
+    {
+      "field": "tracking_target",
+      "url": "https://www.csopasset.com/tc/products/hk-cmpf",
+      "quote": "指數\n\n富時強積金香港指數\n\n指數供應商\n\n富時羅素",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 26,
+        "source_title": "南方東英富時香港股票ETF | 港股ETF - 南方東英",
+        "fetched_at": "2026-12-27 21:35:20",
+        "source_len": 10505,
+        "source_truncated": false
+      }
+    },
+    {
+      "field": "holding_categories",
+      "url": "https://www.hkex.com.hk/Market-Data/Securities-Prices/Exchange-Traded-Products/Exchange-Traded-Products-Quote?sym=3443&sc_lang=en",
+      "quote": "the Fund adopts a physical representative sampling strategy through investing up to 100% of its Net Asset Value in a representative sample of Securities",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 152,
+        "source_title": "CSOP FTSE HONG KONG EQUITY ETF (3443) - price, quote, history",
+        "fetched_at": "2026-12-27 21:34:31",
+        "source_len": 4222,
+        "source_truncated": false
+      }
+    },
+    {
+      "field": "asset_class",
+      "url": "https://www.hkex.com.hk/Market-Data/Securities-Prices/Exchange-Traded-Products/Exchange-Traded-Products-Quote?sym=3443&sc_lang=en",
+      "quote": "Asset Class | Equity",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 20,
+        "source_title": "CSOP FTSE HONG KONG EQUITY ETF (3443) - price, quote, history",
+        "fetched_at": "2026-12-27 21:34:31",
+        "source_len": 4222,
+        "source_truncated": false
+      }
+    },
+    {
+      "field": "management_method",
+      "url": "https://www.csopasset.com/en/products/hk-cmpf",
+      "quote": "The Sub-Fund is a passively managed index tracking exchange traded fund authorised under Chapter 8.6 of the Code on Unit Trusts and Mutual Funds (the “Code”).",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 158,
+        "source_title": "CSOP FTSE Hong Kong Equity ETF | HK Stocks ETF - CSOP",
+        "fetched_at": "2026-12-27 21:34:49",
+        "source_len": 28717,
+        "source_truncated": true
+      }
+    },
+    {
+      "field": "isin",
+      "url": "https://www.hkex.com.hk/Market-Data/Securities-Prices/Exchange-Traded-Products/Exchange-Traded-Products-Quote?sym=3443&sc_lang=en",
+      "quote": "ISIN | HK0001144549",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 19,
+        "source_title": "CSOP FTSE HONG KONG EQUITY ETF (3443) - price, quote, history",
+        "fetched_at": "2026-12-27 21:34:31",
+        "source_len": 4222,
+        "source_truncated": false
+      }
+    },
+    {
+      "field": "issuer",
+      "url": "https://www.hkex.com.hk/Market-Data/Securities-Prices/Exchange-Traded-Products/Exchange-Traded-Products-Quote?sym=3443&sc_lang=en",
+      "quote": "Issuer | CSOP Asset Management Limited",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 38,
+        "source_title": "CSOP FTSE HONG KONG EQUITY ETF (3443) - price, quote, history",
+        "fetched_at": "2026-12-27 21:34:31",
+        "source_len": 4222,
+        "source_truncated": false
+      }
+    },
+    {
+      "field": "strategy.replication_method",
+      "url": "https://www.hkex.com.hk/Market-Data/Securities-Prices/Exchange-Traded-Products/Exchange-Traded-Products-Quote?sym=3443&sc_lang=en",
+      "quote": "Replication Method | Physical",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 29,
+        "source_title": "CSOP FTSE HONG KONG EQUITY ETF (3443) - price, quote, history",
+        "fetched_at": "2026-12-27 21:34:31",
+        "source_len": 4222,
+        "source_truncated": false
+      }
+    },
+    {
+      "field": "strategy.exposure_region",
+      "url": "https://www.hkex.com.hk/Market-Data/Securities-Prices/Exchange-Traded-Products/Exchange-Traded-Products-Quote?sym=3443&sc_lang=en",
+      "quote": "Geographic Focus | Hong Kong",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 28,
+        "source_title": "CSOP FTSE HONG KONG EQUITY ETF (3443) - price, quote, history",
+        "fetched_at": "2026-12-27 21:34:31",
+        "source_len": 4222,
+        "source_truncated": false
+      }
+    },
+    {
+      "field": "strategy.strategy",
+      "url": "https://www.csopasset.com/tc/products/hk-cmpf",
+      "quote": "子基金的投資目標是提供緊貼富時強積金香港指數（「指數」）表現的投資成績（扣除費用及開支前）。",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 46,
+        "source_title": "南方東英富時香港股票ETF | 港股ETF - 南方東英",
+        "fetched_at": "2026-12-27 21:35:20",
+        "source_len": 10505,
+        "source_truncated": false
+      }
+    },
+    {
+      "field": "strategy.holdings_as_of",
+      "url": "https://www.csopasset.com/tc/products/hk-cmpf",
+      "quote": "按此顯示持股詳情 截至 2026年12月24日",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 23,
+        "source_title": "南方東英富時香港股票ETF | 港股ETF - 南方東英",
+        "fetched_at": "2026-12-27 21:35:20",
+        "source_len": 10505,
+        "source_truncated": false
+      }
+    }
+  ],
+  "meta": {
+    "ticker": "3443",
+    "market_hint": "HK",
+    "schema_version": "2026-12-27.16"
+  }
+}

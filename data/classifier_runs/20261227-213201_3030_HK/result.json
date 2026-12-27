@@ -1,0 +1,80 @@
+{
+  "ticker": "3030",
+  "resolved_ticker": null,
+  "is_etf": true,
+  "exchange": "Hong Kong Stock Exchange (HKEX)",
+  "name": "CSOP Gold ETF",
+  "isin": "HK0001286282",
+  "issuer": "CSOP Asset Management Limited",
+  "product_url": "https://www.csopasset.com/en/products/hk-cgdf",
+  "holdings": {
+    "as_of": "2026-12-24",
+    "source_url": "https://www.csopasset.com/tc/products/hk-cgdf",
+    "total": 1,
+    "items": [
+      {
+        "rank": 1,
+        "name": "Gold",
+        "ticker": "XAUUSD CURNCY",
+        "asset_class": "Commodity",
+        "weight": 99.96
+      }
+    ],
+    "note": "Total records : 1 — 基金仅持有实物黄金（资产列标示「黃金」），此 1 条即全部持仓"
+  },
+  "dimensions": {
+    "underlying_type": "Commodity",
+    "underlying_subtype": "Precious Metals",
+    "tracking_target": "None",
+    "underlying_detail": "实物黄金金条（LBMA Good Delivery 认可精炼商出品的纯度不低于 99.5% 金条，存放于香港指定金库），资产净值按 LBMA Gold Price AM 估值",
+    "holding_categories": [
+      "Commodity"
+    ],
+    "asset_class": "Commodities",
+    "management_method": "Passive",
+    "management_type": "Passive",
+    "decision_method": "Systematic",
+    "underlying_components": [],
+    "asset_classes": [
+      "Commodities"
+    ],
+    "mixed_tags": []
+  },
+  "strategy": {
+    "strategy": "None",
+    "leverage": "1x",
+    "direction": "Long",
+    "replication_method": "Physical",
+    "currency_hedged": false,
+    "reset_frequency": "None",
+    "holdings_as_of": "2026-12-24",
+    "exposure_region": "Global"
+  },
+  "evidence_check": {
+    "total": 14,
+    "exact": 14,
+    "partial": 0,
+    "not_found": 0,
+    "search_exact": 0,
+    "search_partial": 0,
+    "search_only": 0,
+    "no_cache": 0
+  },
+  "confidence": 0.95,
+  "missing_reason": null,
+  "meta": {
+    "model": "deepseek-flash",
+    "schema_version": "2026-12-27.16",
+    "run_id": null,
+    "market_hint": "HK",
+    "searches": 5,
+    "fetches": 3,
+    "api_searches": 5,
+    "api_fetches": 3,
+    "elapsed_s": 87.3,
+    "classified_at": "2026-12-27 21:32:01",
+    "evidence_file": "evidence/3030_HK.json"
+  },
+  "review_status": "green",
+  "review_flags": []
+}

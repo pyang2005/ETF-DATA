@@ -1,0 +1,193 @@
+{
+  "key": "2804_HK",
+  "saved_at": "2026-12-27 22:49:23",
+  "evidence": [
+    {
+      "field": "is_etf",
+      "url": "https://www.hkex.com.hk/Market-Data/Securities-Prices/Exchange-Traded-Products/Exchange-Traded-Products-Quote?sym=2804&sc_lang=en",
+      "quote": "The Fund aims to provide investment results that, before fees and expenses, closely correspond to the performance of the S&P Vietnam Core Index (USD) NTR.",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 154,
+        "source_title": "PREMIA VIETNAM ETF (2804) - price, quote, history",
+        "fetched_at": "2026-12-27 22:48:24",
+        "source_len": 2811,
+        "source_truncated": false
+      }
+    },
+    {
+      "field": "instrument_type",
+      "url": "https://www.hkex.com.hk/Market-Data/Securities-Prices/Exchange-Traded-Products/Exchange-Traded-Products-Quote?sym=2804&sc_lang=en",
+      "quote": "Short Name | PREMIA VIET",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 24,
+        "source_title": "PREMIA VIETNAM ETF (2804) - price, quote, history",
+        "fetched_at": "2026-12-27 22:48:24",
+        "source_len": 2811,
+        "source_truncated": false
+      }
+    },
+    {
+      "field": "isin",
+      "url": "https://www.hkex.com.hk/Market-Data/Securities-Prices/Exchange-Traded-Products/Exchange-Traded-Products-Quote?sym=2804&sc_lang=en",
+      "quote": "ISIN | HK0000515871",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 19,
+        "source_title": "PREMIA VIETNAM ETF (2804) - price, quote, history",
+        "fetched_at": "2026-12-27 22:48:24",
+        "source_len": 2811,
+        "source_truncated": false
+      }
+    },
+    {
+      "field": "issuer",
+      "url": "https://www.hkex.com.hk/Market-Data/Securities-Prices/Exchange-Traded-Products/Exchange-Traded-Products-Quote?sym=2804&sc_lang=en",
+      "quote": "Issuer | Premia Partners Company Limited",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 40,
+        "source_title": "PREMIA VIETNAM ETF (2804) - price, quote, history",
+        "fetched_at": "2026-12-27 22:48:24",
+        "source_len": 2811,
+        "source_truncated": false
+      }
+    },
+    {
+      "field": "product_url",
+      "url": "https://premia-partners.com/en/product/2804",
+      "quote": "Stock Code | 2804 HK (HKD Counter)9804 HK (USD Counter)",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 55,
+        "source_title": "Premia Vietnam ETF (2804)",
+        "fetched_at": "2026-12-27 22:48:33",
+        "source_len": 15581,
+        "source_truncated": true
+      }
+    },
+    {
+      "field": "holdings",
+      "url": "https://premia-partners.com/en/product/2804",
+      "quote": "VIC | VINGROUP JSC | 75,969 | 9.08 | 15.46%",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 43,
+        "source_title": "Premia Vietnam ETF (2804)",
+        "fetched_at": "2026-12-27 22:48:33",
+        "source_len": 15581,
+        "source_truncated": true
+      }
+    },
+    {
+      "field": "holding_categories",
+      "url": "https://premia-partners.com/en/product/2804",
+      "quote": "HPG | HOA PHAT GROUP JSC | 516,825 | 0.70 | 8.15%",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 49,
+        "source_title": "Premia Vietnam ETF (2804)",
+        "fetched_at": "2026-12-27 22:48:33",
+        "source_len": 15581,
+        "source_truncated": true
+      }
+    },
+    {
+      "field": "asset_class",
+      "url": "https://www.hkex.com.hk/Market-Data/Securities-Prices/Exchange-Traded-Products/Exchange-Traded-Products-Quote?sym=2804&sc_lang=en",
+      "quote": "Asset Class | Equity",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 20,
+        "source_title": "PREMIA VIETNAM ETF (2804) - price, quote, history",
+        "fetched_at": "2026-12-27 22:48:24",
+        "source_len": 2811,
+        "source_truncated": false
+      }
+    },
+    {
+      "field": "underlying_detail",
+      "url": "https://www.hkex.com.hk/Market-Data/Securities-Prices/Exchange-Traded-Products/Exchange-Traded-Products-Quote?sym=2804&sc_lang=en",
+      "quote": "Benchmark | S&P Vietnam Core Index (USD) NTR",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 44,
+        "source_title": "PREMIA VIETNAM ETF (2804) - price, quote, history",
+        "fetched_at": "2026-12-27 22:48:24",
+        "source_len": 2811,
+        "source_truncated": false
+      }
+    },
+    {
+      "field": "tracking_target",
+      "url": "https://premia-partners.com/en/product/2804",
+      "quote": "Underlying Index | S&P Vietnam Core Index (USD) NTR",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 51,
+        "source_title": "Premia Vietnam ETF (2804)",
+        "fetched_at": "2026-12-27 22:48:33",
+        "source_len": 15581,
+        "source_truncated": true
+      }
+    },
+    {
+      "field": "management_method",
+      "url": "https://premia-partners.com/en/product/2804",
+      "quote": "the Manager will use an optimised representative sampling strategy by investing, directly or indirectly, in a representative sample of the Securities",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 149,
+        "source_title": "Premia Vietnam ETF (2804)",
+        "fetched_at": "2026-12-27 22:48:33",
+        "source_len": 15581,
+        "source_truncated": true
+      }
+    },
+    {
+      "field": "replication_method",
+      "url": "https://www.hkex.com.hk/Market-Data/Securities-Prices/Exchange-Traded-Products/Exchange-Traded-Products-Quote?sym=2804&sc_lang=en",
+      "quote": "Replication Method | Physical",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 29,
+        "source_title": "PREMIA VIETNAM ETF (2804) - price, quote, history",
+        "fetched_at": "2026-12-27 22:48:24",
+        "source_len": 2811,
+        "source_truncated": false
+      }
+    },
+    {
+      "field": "exposure_region",
+      "url": "https://www.hkex.com.hk/Market-Data/Securities-Prices/Exchange-Traded-Products/Exchange-Traded-Products-Quote?sym=2804&sc_lang=en",
+      "quote": "Geographic Focus | Vietnam",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 26,
+        "source_title": "PREMIA VIETNAM ETF (2804) - price, quote, history",
+        "fetched_at": "2026-12-27 22:48:24",
+        "source_len": 2811,
+        "source_truncated": false
+      }
+    },
+    {
+      "field": "currency_hedged",
+      "url": "https://premia-partners.com/en/product/2804",
+      "quote": "Trading Currency | HKD / USD",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 28,
+        "source_title": "Premia Vietnam ETF (2804)",
+        "fetched_at": "2026-12-27 22:48:33",
+        "source_len": 15581,
+        "source_truncated": true
+      }
+    }
+  ],
+  "meta": {
+    "ticker": "2804",
+    "market_hint": "HK",
+    "schema_version": "2026-12-27.16"
+  }
+}

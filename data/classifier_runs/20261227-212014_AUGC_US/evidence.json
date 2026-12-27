@@ -1,0 +1,323 @@
+{
+  "key": "AUGC_US",
+  "saved_at": "2026-12-27 21:20:14",
+  "evidence": [
+    {
+      "field": "is_etf",
+      "url": "https://content-archive.fast-edgar.com/20260129/A4Z2R22MZ228Q2Z2222C22ZKRTDHIZ2I2282/index.html",
+      "quote": "Each Fund intends to invest primarily in FLEXible EXchange® Options (\"FLEX Options\") that reference its Underlying ETF.",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 119,
+        "source_title": "ADDITIONAL INFORMATION ABOUT THE FUNDS - POST-EFFECTIVE AMENDMENT TO REGISTRATION STATEMENT ON FORM N-1A",
+        "fetched_at": "2026-12-27 21:19:29",
+        "source_len": 17978,
+        "source_truncated": true
+      }
+    },
+    {
+      "field": "name",
+      "url": "https://corgiinvest.com/augc",
+      "quote": "AUGCCorgi U.S. Equities 10% Structured Buffer ETF",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 49,
+        "source_title": "S&P 500 10% Buffer Aug (AUGC) | Corgi Asset Management",
+        "fetched_at": "2026-12-27 21:19:07",
+        "source_len": 9117,
+        "source_truncated": false
+      }
+    },
+    {
+      "field": "exchange",
+      "url": "https://corgiinvest.com/augc",
+      "quote": "ExchangeCboe BZX Exchange, Inc.",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 31,
+        "source_title": "S&P 500 10% Buffer Aug (AUGC) | Corgi Asset Management",
+        "fetched_at": "2026-12-27 21:19:07",
+        "source_len": 9117,
+        "source_truncated": false
+      }
+    },
+    {
+      "field": "isin",
+      "url": "https://corgiinvest.com/augc",
+      "quote": "CUSIP218946580",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 14,
+        "source_title": "S&P 500 10% Buffer Aug (AUGC) | Corgi Asset Management",
+        "fetched_at": "2026-12-27 21:19:07",
+        "source_len": 9117,
+        "source_truncated": false
+      }
+    },
+    {
+      "field": "product_url",
+      "url": "https://corgiinvest.com/augc",
+      "quote": "AUGC is available through major brokerages. Click a logo to open your account and search for ticker AUGC.",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 105,
+        "source_title": "S&P 500 10% Buffer Aug (AUGC) | Corgi Asset Management",
+        "fetched_at": "2026-12-27 21:19:07",
+        "source_len": 9117,
+        "source_truncated": false
+      }
+    },
+    {
+      "field": "underlying_type",
+      "url": "https://corgiinvest.com/augc",
+      "quote": "generally match the price return (excluding dividends) of SPY (the “Underlying ETF”), an unaffiliated exchange-traded unit investment trust",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 139,
+        "source_title": "S&P 500 10% Buffer Aug (AUGC) | Corgi Asset Management",
+        "fetched_at": "2026-12-27 21:19:07",
+        "source_len": 9117,
+        "source_truncated": false
+      }
+    },
+    {
+      "field": "underlying_subtype",
+      "url": "https://content-archive.fast-edgar.com/20260129/A4Z2R22MZ228Q2Z2222C22ZKRTDHIZ2I2282/index.html",
+      "quote": "Under normal circumstances, the Fund will invest at least 80% of its net assets (plus any borrowings for investment purposes) in investments that provide exposure to SPDR® S&P 500® ETF Trust",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 190,
+        "source_title": "ADDITIONAL INFORMATION ABOUT THE FUNDS - POST-EFFECTIVE AMENDMENT TO REGISTRATION STATEMENT ON FORM N-1A",
+        "fetched_at": "2026-12-27 21:19:29",
+        "source_len": 17978,
+        "source_truncated": true
+      }
+    },
+    {
+      "field": "underlying_detail",
+      "url": "https://corgiinvest.com/augc",
+      "quote": "This fund invests primarily in FLEX Options on shares of the Underlying ETF.",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 76,
+        "source_title": "S&P 500 10% Buffer Aug (AUGC) | Corgi Asset Management",
+        "fetched_at": "2026-12-27 21:19:07",
+        "source_len": 9117,
+        "source_truncated": false
+      }
+    },
+    {
+      "field": "tracking_target",
+      "url": "https://corgiinvest.com/augc",
+      "quote": "up to the upside cap of 18.00% (prior to taking into account management fees and other fees)",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 92,
+        "source_title": "S&P 500 10% Buffer Aug (AUGC) | Corgi Asset Management",
+        "fetched_at": "2026-12-27 21:19:07",
+        "source_len": 9117,
+        "source_truncated": false
+      }
+    },
+    {
+      "field": "tracking_target",
+      "url": "https://content-archive.fast-edgar.com/20260129/A4Z2R22MZ228Q2Z2222C22ZKRTDHIZ2I2282/index.html",
+      "quote": "The Fund is designed to seek certain target results (the \"Outcomes\"), including an upside cap (the \"Cap\") and a downside buffer of 15% (the \"Buffer\")",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 149,
+        "source_title": "ADDITIONAL INFORMATION ABOUT THE FUNDS - POST-EFFECTIVE AMENDMENT TO REGISTRATION STATEMENT ON FORM N-1A",
+        "fetched_at": "2026-12-27 21:19:29",
+        "source_len": 17978,
+        "source_truncated": true
+      }
+    },
+    {
+      "field": "holding_categories",
+      "url": "https://content-archive.fast-edgar.com/20260129/A4Z2R22MZ228Q2Z2222C22ZKRTDHIZ2I2282/index.html",
+      "quote": "The Fund's NAV reflects the value of its portfolio, which is comprised primarily of FLEX Options, and option values are influenced by factors such as time remaining to expiration.",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 179,
+        "source_title": "ADDITIONAL INFORMATION ABOUT THE FUNDS - POST-EFFECTIVE AMENDMENT TO REGISTRATION STATEMENT ON FORM N-1A",
+        "fetched_at": "2026-12-27 21:19:29",
+        "source_len": 17978,
+        "source_truncated": true
+      }
+    },
+    {
+      "field": "asset_class",
+      "url": "https://content-archive.fast-edgar.com/20260129/A4Z2R22MZ228Q2Z2222C22ZKRTDHIZ2I2282/index.html",
+      "quote": "The Fund seeks to provide exposure to the Underlying ETF's price return up to the Cap while limiting downside losses through the Buffer.",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 136,
+        "source_title": "ADDITIONAL INFORMATION ABOUT THE FUNDS - POST-EFFECTIVE AMENDMENT TO REGISTRATION STATEMENT ON FORM N-1A",
+        "fetched_at": "2026-12-27 21:19:29",
+        "source_len": 17978,
+        "source_truncated": true
+      }
+    },
+    {
+      "field": "management_method",
+      "url": "https://corgiinvest.com/augc",
+      "quote": "Mgmt. StyleActive",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 17,
+        "source_title": "S&P 500 10% Buffer Aug (AUGC) | Corgi Asset Management",
+        "fetched_at": "2026-12-27 21:19:07",
+        "source_len": 9117,
+        "source_truncated": false
+      }
+    },
+    {
+      "field": "management_type",
+      "url": "https://corgiinvest.com/augc",
+      "quote": "Mgmt. StyleActive",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 17,
+        "source_title": "S&P 500 10% Buffer Aug (AUGC) | Corgi Asset Management",
+        "fetched_at": "2026-12-27 21:19:07",
+        "source_len": 9117,
+        "source_truncated": false
+      }
+    },
+    {
+      "field": "decision_method",
+      "url": "https://content-archive.fast-edgar.com/20260129/A4Z2R22MZ228Q2Z2222C22ZKRTDHIZ2I2282/index.html",
+      "quote": "At the end of an Outcome Period, the Fund expects to realize the cash value of the FLEX Options held for that period and then establish a new set of FLEX Options",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 161,
+        "source_title": "ADDITIONAL INFORMATION ABOUT THE FUNDS - POST-EFFECTIVE AMENDMENT TO REGISTRATION STATEMENT ON FORM N-1A",
+        "fetched_at": "2026-12-27 21:19:29",
+        "source_len": 17978,
+        "source_truncated": true
+      }
+    },
+    {
+      "field": "strategy",
+      "url": "https://corgiinvest.com/augc",
+      "quote": "while providing a buffer against the first 10% (prior to taking into account management fees and other fees) of the Underlying ETF’s losses",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 139,
+        "source_title": "S&P 500 10% Buffer Aug (AUGC) | Corgi Asset Management",
+        "fetched_at": "2026-12-27 21:19:07",
+        "source_len": 9117,
+        "source_truncated": false
+      }
+    },
+    {
+      "field": "strategy.leverage",
+      "url": "https://content-archive.fast-edgar.com/20260129/A4Z2R22MZ228Q2Z2222C22ZKRTDHIZ2I2282/index.html",
+      "quote": "The Fund obtains this exposure primarily through FLEXible EXchange® Options (\"FLEX Options\") on the Underlying ETF.",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 115,
+        "source_title": "ADDITIONAL INFORMATION ABOUT THE FUNDS - POST-EFFECTIVE AMENDMENT TO REGISTRATION STATEMENT ON FORM N-1A",
+        "fetched_at": "2026-12-27 21:19:29",
+        "source_len": 17978,
+        "source_truncated": true
+      }
+    },
+    {
+      "field": "strategy.direction",
+      "url": "https://content-archive.fast-edgar.com/20260129/A4Z2R22MZ228Q2Z2222C22ZKRTDHIZ2I2282/index.html",
+      "quote": "The Fund's strategy is structured to seek the Outcomes based on the Underlying ETF's price return over the Outcome Period.",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 122,
+        "source_title": "ADDITIONAL INFORMATION ABOUT THE FUNDS - POST-EFFECTIVE AMENDMENT TO REGISTRATION STATEMENT ON FORM N-1A",
+        "fetched_at": "2026-12-27 21:19:29",
+        "source_len": 17978,
+        "source_truncated": true
+      }
+    },
+    {
+      "field": "strategy.replication_method",
+      "url": "https://corgiinvest.com/augc",
+      "quote": "FLEX Options-based · No direct stock holdings · Underlying: SPY",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 63,
+        "source_title": "S&P 500 10% Buffer Aug (AUGC) | Corgi Asset Management",
+        "fetched_at": "2026-12-27 21:19:07",
+        "source_len": 9117,
+        "source_truncated": false
+      }
+    },
+    {
+      "field": "strategy.currency_hedged",
+      "url": "https://corgiinvest.com/augc",
+      "quote": "Base CurrencyUSD",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 16,
+        "source_title": "S&P 500 10% Buffer Aug (AUGC) | Corgi Asset Management",
+        "fetched_at": "2026-12-27 21:19:07",
+        "source_len": 9117,
+        "source_truncated": false
+      }
+    },
+    {
+      "field": "strategy.reset_frequency",
+      "url": "https://corgiinvest.com/augc",
+      "quote": "Outcome Period\n\nAnnual\n\n2026-08-01 – 2027-07-31",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 47,
+        "source_title": "S&P 500 10% Buffer Aug (AUGC) | Corgi Asset Management",
+        "fetched_at": "2026-12-27 21:19:07",
+        "source_len": 9117,
+        "source_truncated": false
+      }
+    },
+    {
+      "field": "strategy.exposure_region",
+      "url": "https://content-archive.fast-edgar.com/20260129/A4Z2R22MZ228Q2Z2222C22ZKRTDHIZ2I2282/index.html",
+      "quote": "FUND SUMMARY - U.S. Equities 15% Structured Buffer ETF - May Series",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 67,
+        "source_title": "ADDITIONAL INFORMATION ABOUT THE FUNDS - POST-EFFECTIVE AMENDMENT TO REGISTRATION STATEMENT ON FORM N-1A",
+        "fetched_at": "2026-12-27 21:19:29",
+        "source_len": 17978,
+        "source_truncated": true
+      }
+    },
+    {
+      "field": "holdings",
+      "url": "https://corgiinvest.com/augc",
+      "quote": "FLEX Options · As of Dec 24, 2026",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 33,
+        "source_title": "S&P 500 10% Buffer Aug (AUGC) | Corgi Asset Management",
+        "fetched_at": "2026-12-27 21:19:07",
+        "source_len": 9117,
+        "source_truncated": false
+      }
+    },
+    {
+      "field": "holdings",
+      "url": "https://corgiinvest.com/augc",
+      "quote": "SPY 07/30/2027 151.53 C",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 23,
+        "source_title": "S&P 500 10% Buffer Aug (AUGC) | Corgi Asset Management",
+        "fetched_at": "2026-12-27 21:19:07",
+        "source_len": 9117,
+        "source_truncated": false
+      }
+    }
+  ],
+  "meta": {
+    "ticker": "AUGC",
+    "market_hint": "US",
+    "schema_version": "2026-12-27.16"
+  }
+}

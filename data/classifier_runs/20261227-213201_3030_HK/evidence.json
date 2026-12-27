@@ -1,0 +1,193 @@
+{
+  "key": "3030_HK",
+  "saved_at": "2026-12-27 21:32:01",
+  "evidence": [
+    {
+      "field": "name",
+      "url": "https://www.csopasset.com/en/products/hk-cgdf",
+      "quote": "# CSOP Gold ETF\n\n(HKD Counter Stock Code: 3030) CIES Eligible ?",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 63,
+        "source_title": "3030 CSOP Gold ETF | Physical Gold ETF in Hong Kong - CSOP",
+        "fetched_at": "2026-12-27 21:30:50",
+        "source_len": 31715,
+        "source_truncated": true
+      }
+    },
+    {
+      "field": "product_url",
+      "url": "https://www.csopasset.com/en/products/hk-cgdf",
+      "quote": "Units in the Sub-Fund are listed on The Stock Exchange of Hong Kong Limited (the \"SEHK\").",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 89,
+        "source_title": "3030 CSOP Gold ETF | Physical Gold ETF in Hong Kong - CSOP",
+        "fetched_at": "2026-12-27 21:30:50",
+        "source_len": 31715,
+        "source_truncated": true
+      }
+    },
+    {
+      "field": "exchange",
+      "url": "https://www.csopasset.com/en/products/hk-cgdf",
+      "quote": "Exchange\n\nHong Kong Stock Exchange – Main Board",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 47,
+        "source_title": "3030 CSOP Gold ETF | Physical Gold ETF in Hong Kong - CSOP",
+        "fetched_at": "2026-12-27 21:30:50",
+        "source_len": 31715,
+        "source_truncated": true
+      }
+    },
+    {
+      "field": "isin",
+      "url": "https://www.csopasset.com/en/products/hk-cgdf",
+      "quote": "ISIN Code\n\nHKD Traded Unit : HK0001286282",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 41,
+        "source_title": "3030 CSOP Gold ETF | Physical Gold ETF in Hong Kong - CSOP",
+        "fetched_at": "2026-12-27 21:30:50",
+        "source_len": 31715,
+        "source_truncated": true
+      }
+    },
+    {
+      "field": "underlying_type",
+      "url": "https://www.csopasset.com/en/products/hk-cgdf",
+      "quote": "CSOP Gold ETF (the \"Sub-Fund\") is a “physical” ETF, meaning it will hold actual gold.",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 85,
+        "source_title": "3030 CSOP Gold ETF | Physical Gold ETF in Hong Kong - CSOP",
+        "fetched_at": "2026-12-27 21:30:50",
+        "source_len": 31715,
+        "source_truncated": true
+      }
+    },
+    {
+      "field": "underlying_subtype",
+      "url": "https://www.csopasset.com/tc/products/hk-cgdf",
+      "quote": "Gold\n\n比重 (%) : 99.96\n\n股票代碼 : XAUUSD CURNCY",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 42,
+        "source_title": "3030 南方東英黃金ETF | 港股 | 香港實金ETF – 南方東英",
+        "fetched_at": "2026-12-27 21:31:33",
+        "source_len": 10785,
+        "source_truncated": false
+      }
+    },
+    {
+      "field": "underlying_detail",
+      "url": "https://www.csopasset.com/en/products/hk-cgdf",
+      "quote": "the Sub-Fund will acquire and hold Bullion (“Bullion” means gold in the form of uniquely identifiable bars or ingots of minimum fineness of 99.5% gold",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 150,
+        "source_title": "3030 CSOP Gold ETF | Physical Gold ETF in Hong Kong - CSOP",
+        "fetched_at": "2026-12-27 21:30:50",
+        "source_len": 31715,
+        "source_truncated": true
+      }
+    },
+    {
+      "field": "tracking_target",
+      "url": "https://www.csopasset.com/tc/products/hk-cgdf",
+      "quote": "子基金的投資目標是提供緊貼LBMA 上午黃金價（「基準」）表現的投資業績（扣除費用及開支前）。",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 47,
+        "source_title": "3030 南方東英黃金ETF | 港股 | 香港實金ETF – 南方東英",
+        "fetched_at": "2026-12-27 21:31:33",
+        "source_len": 10785,
+        "source_truncated": false
+      }
+    },
+    {
+      "field": "holding_categories",
+      "url": "https://www.csopasset.com/tc/products/hk-cgdf",
+      "quote": "99.96\n\nGold\n\nXAUUSD CURNCY\n\n3643.50\n\n149841.828\n\n545948700.32\n\n黃金",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 65,
+        "source_title": "3030 南方東英黃金ETF | 港股 | 香港實金ETF – 南方東英",
+        "fetched_at": "2026-12-27 21:31:33",
+        "source_len": 10785,
+        "source_truncated": false
+      }
+    },
+    {
+      "field": "asset_class",
+      "url": "https://www.csopasset.com/en/products/hk-cgdf",
+      "quote": "Asset Class\n\nCommodity",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 22,
+        "source_title": "3030 CSOP Gold ETF | Physical Gold ETF in Hong Kong - CSOP",
+        "fetched_at": "2026-12-27 21:30:50",
+        "source_len": 31715,
+        "source_truncated": true
+      }
+    },
+    {
+      "field": "asset_classes",
+      "url": "https://www.csopasset.com/en/products/hk-cgdf",
+      "quote": "Number of Holdings\n\n1",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 21,
+        "source_title": "3030 CSOP Gold ETF | Physical Gold ETF in Hong Kong - CSOP",
+        "fetched_at": "2026-12-27 21:30:50",
+        "source_len": 31715,
+        "source_truncated": true
+      }
+    },
+    {
+      "field": "management_method",
+      "url": "https://www.csopasset.com/en/products/hk-cgdf",
+      "quote": "The Sub-Fund is not actively managed and invests in Bullion, regardless of its investment merits.",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 97,
+        "source_title": "3030 CSOP Gold ETF | Physical Gold ETF in Hong Kong - CSOP",
+        "fetched_at": "2026-12-27 21:30:50",
+        "source_len": 31715,
+        "source_truncated": true
+      }
+    },
+    {
+      "field": "replication_method",
+      "url": "https://www.csopasset.com/en/products/hk-cgdf",
+      "quote": "the fund directly holds physical gold bullion meeting the London Bullion Market Association (LBMA) Good Delivery standards",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 122,
+        "source_title": "3030 CSOP Gold ETF | Physical Gold ETF in Hong Kong - CSOP",
+        "fetched_at": "2026-12-27 21:30:50",
+        "source_len": 31715,
+        "source_truncated": true
+      }
+    },
+    {
+      "field": "holdings",
+      "url": "https://www.csopasset.com/tc/products/hk-cgdf",
+      "quote": "比重 (%)\n\n成份股名稱\n\n股票代碼\n\n市場價格(美元)\n\n持有股份數目\n\n市值(美元)\n\n資產",
+      "verify": "exact",
+      "verify_info": {
+        "quote_len": 49,
+        "source_title": "3030 南方東英黃金ETF | 港股 | 香港實金ETF – 南方東英",
+        "fetched_at": "2026-12-27 21:31:33",
+        "source_len": 10785,
+        "source_truncated": false
+      }
+    }
+  ],
+  "meta": {
+    "ticker": "3030",
+    "market_hint": "HK",
+    "schema_version": "2026-12-27.16"
+  }
+}

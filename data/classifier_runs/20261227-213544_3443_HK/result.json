@@ -1,0 +1,145 @@
+{
+  "ticker": "3443",
+  "resolved_ticker": null,
+  "is_etf": true,
+  "exchange": "Hong Kong Stock Exchange (HKEX)",
+  "name": "CSOP FTSE Hong Kong Equity ETF (南方東英富時香港股票ETF)",
+  "isin": "HK0001144549",
+  "issuer": "CSOP Asset Management Limited",
+  "product_url": "https://www.csopasset.com/en/products/hk-cmpf",
+  "holdings": {
+    "as_of": "2026-12-24",
+    "source_url": "https://www.csopasset.com/tc/products/hk-cmpf",
+    "total": 343,
+    "items": [
+      {
+        "rank": 1,
+        "name": "TENCENT HOLDINGS LTD",
+        "ticker": "700 HK",
+        "asset_class": null,
+        "weight": 9.11
+      },
+      {
+        "rank": 2,
+        "name": "HSBC HOLDINGS PLC",
+        "ticker": "5 HK",
+        "asset_class": null,
+        "weight": 8.81
+      },
+      {
+        "rank": 3,
+        "name": "ALIBABA GROUP HOLDING LTD",
+        "ticker": "9988 HK",
+        "asset_class": null,
+        "weight": 7.9
+      },
+      {
+        "rank": 4,
+        "name": "CHINA CONSTRUCTION BANK-H",
+        "ticker": "939 HK",
+        "asset_class": null,
+        "weight": 4.6
+      },
+      {
+        "rank": 5,
+        "name": "AIA GROUP LTD",
+        "ticker": "1299 HK",
+        "asset_class": null,
+        "weight": 3.77
+      },
+      {
+        "rank": 6,
+        "name": "IND & COMM BK OF CHINA-H",
+        "ticker": "1398 HK",
+        "asset_class": null,
+        "weight": 3.19
+      },
+      {
+        "rank": 7,
+        "name": "XIAOMI CORP-CLASS B",
+        "ticker": "1810 HK",
+        "asset_class": null,
+        "weight": 2.17
+      },
+      {
+        "rank": 8,
+        "name": "HONG KONG EXCHANGES & CLEAR",
+        "ticker": "388 HK",
+        "asset_class": null,
+        "weight": 2.12
+      },
+      {
+        "rank": 9,
+        "name": "BANK OF CHINA LTD-H",
+        "ticker": "3988 HK",
+        "asset_class": null,
+        "weight": 2.07
+      },
+      {
+        "rank": 10,
+        "name": "MEITUAN DIANPING-CLASS B",
+        "ticker": "3690 HK",
+        "asset_class": null,
+        "weight": 1.95
+      }
+    ],
+    "note": "Top 10 only — issuer's \"All Holdings\" table lists 343 records but is paginated 10 rows per page; only the first page was retrievable via fetch"
+  },
+  "dimensions": {
+    "underlying_type": "Index",
+    "underlying_subtype": "Tracking Index",
+    "tracking_target": "FTSE MPF Hong Kong Index",
+    "underlying_detail": "FTSE MPF Hong Kong Index",
+    "holding_categories": [
+      "Stocks"
+    ],
+    "asset_class": "Equities",
+    "management_method": "Passive",
+    "management_type": "Passive",
+    "decision_method": "Systematic",
+    "underlying_components": [],
+    "asset_classes": [
+      "Equities"
+    ],
+    "mixed_tags": []
+  },
+  "strategy": {
+    "strategy": "None",
+    "leverage": "1x",
+    "direction": "Long",
+    "replication_method": "Physical",
+    "currency_hedged": false,
+    "reset_frequency": "None",
+    "holdings_as_of": "2026-12-24",
+    "exposure_region": "HongKong"
+  },
+  "evidence_check": {
+    "total": 17,
+    "exact": 17,
+    "partial": 0,
+    "not_found": 0,
+    "search_exact": 0,
+    "search_partial": 0,
+    "search_only": 0,
+    "no_cache": 0
+  },
+  "confidence": 0.88,
+  "missing_reason": "官方產品頁「All Holdings」共 343 隻持倉但以每頁 10 行分頁載入，抓取僅能取得第一頁（前 10 大持倉），故 holdings 僅含 Top 10；其餘持倉（含權重 1.95% 以下）未能逐行取得。",
+  "meta": {
+    "model": "deepseek-flash",
+    "schema_version": "2026-12-27.16",
+    "run_id": null,
+    "market_hint": "HK",
+    "searches": 5,
+    "fetches": 3,
+    "api_searches": 5,
+    "api_fetches": 3,
+    "elapsed_s": 97.4,
+    "classified_at": "2026-12-27 21:35:44",
+    "evidence_file": "evidence/3443_HK.json"
+  },
+  "review_status": "yellow",
+  "review_flags": [
+    "missing_reason 非空"
+  ]
+}

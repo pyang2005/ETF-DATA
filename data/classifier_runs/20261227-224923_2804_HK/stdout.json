@@ -1,0 +1,148 @@
+{
+  "ticker": "2804",
+  "resolved_ticker": null,
+  "is_etf": true,
+  "exchange": "Hong Kong Stock Exchange (HKEX)",
+  "name": "Premia Vietnam ETF",
+  "isin": "HK0000515871",
+  "issuer": "Premia Partners Company Limited",
+  "product_url": "https://premia-partners.com/en/product/2804",
+  "holdings": {
+    "as_of": "2026-12-24",
+    "source_url": "https://premia-partners.com/en/product/2804",
+    "total": 49,
+    "items": [
+      {
+        "rank": 1,
+        "name": "VINGROUP JSC",
+        "ticker": "VIC",
+        "asset_class": "Equity",
+        "weight": 15.46
+      },
+      {
+        "rank": 2,
+        "name": "VINHOMES JSC",
+        "ticker": "VHM",
+        "asset_class": "Equity",
+        "weight": 11.5
+      },
+      {
+        "rank": 3,
+        "name": "HOA PHAT GROUP JSC",
+        "ticker": "HPG",
+        "asset_class": "Equity",
+        "weight": 8.15
+      },
+      {
+        "rank": 4,
+        "name": "MASAN GROUP CORP",
+        "ticker": "MSN",
+        "asset_class": "Equity",
+        "weight": 5.04
+      },
+      {
+        "rank": 5,
+        "name": "VIETNAM DAIRY PRODUCTS JSC",
+        "ticker": "VNM",
+        "asset_class": "Equity",
+        "weight": 4.49
+      },
+      {
+        "rank": 6,
+        "name": "SSI SECURITIES CORP",
+        "ticker": "SSI",
+        "asset_class": "Equity",
+        "weight": 4.34
+      },
+      {
+        "rank": 7,
+        "name": "SAIGON TREASURE COMMERCIAL JOINT STOCK BANK",
+        "ticker": "STB",
+        "asset_class": "Equity",
+        "weight": 4.02
+      },
+      {
+        "rank": 8,
+        "name": "BANK FOR FOREIGN TRADE JSC",
+        "ticker": "VCB",
+        "asset_class": "Equity",
+        "weight": 3.96
+      },
+      {
+        "rank": 9,
+        "name": "VIETJET AVIATION JSC",
+        "ticker": "VJC",
+        "asset_class": "Equity",
+        "weight": 3.42
+      },
+      {
+        "rank": 10,
+        "name": "VIX SECURITIES JSC",
+        "ticker": "VIX",
+        "asset_class": "Equity",
+        "weight": 3.02
+      }
+    ],
+    "note": "Top 10 only (issuer product page shows page 1 of 5; 49 holdings total)"
+  },
+  "dimensions": {
+    "underlying_type": "Index",
+    "underlying_subtype": "Tracking Index",
+    "tracking_target": "S&P Vietnam Core Index (USD) NTR",
+    "underlying_detail": "S&P Vietnam Core Index (USD) NTR (index ticker SPVIECUN Index), represented by Vietnamese equities listed on the Ho Chi Minh and Hanoi Stock Exchanges",
+    "holding_categories": [
+      "Stocks"
+    ],
+    "asset_class": "Equities",
+    "management_method": "Passive",
+    "management_type": "Passive",
+    "decision_method": "Systematic",
+    "underlying_components": [],
+    "asset_classes": [
+      "Equities"
+    ],
+    "mixed_tags": []
+  },
+  "strategy": {
+    "strategy": "None",
+    "leverage": "1x",
+    "direction": "Long",
+    "replication_method": "Physical",
+    "currency_hedged": false,
+    "reset_frequency": "None",
+    "holdings_as_of": "2026-12-24",
+    "exposure_region": "Vietnam"
+  },
+  "evidence_check": {
+    "total": 14,
+    "exact": 14,
+    "partial": 0,
+    "not_found": 0,
+    "search_exact": 0,
+    "search_partial": 0,
+    "search_only": 0,
+    "no_cache": 0
+  },
+  "confidence": 0.9,
+  "missing_reason": null,
+  "meta": {
+    "model": "deepseek-flash",
+    "schema_version": "2026-12-27.16",
+    "run_id": null,
+    "market_hint": "HK",
+    "searches": 4,
+    "fetches": 4,
+    "api_searches": 4,
+    "api_fetches": 4,
+    "elapsed_s": 65.2,
+    "classified_at": "2026-12-27 22:49:23",
+    "evidence_file": "evidence/2804_HK.json"
+  },
+  "review_status": "yellow",
+  "review_flags": [
+    "evidence.field 未覆盖: underlying_type,underlying_subtype",
+    "核心维度含非官方来源",
+    "holdings.source_url 非官方来源",
+    "持仓证据来自截断长报告（>12000字符，已摘录持仓段，请复核报告后部）"
+  ]
+}
