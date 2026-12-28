@@ -363,8 +363,7 @@ def save_payload(con, ticker, payload, ts=None):
             "INSERT OR REPLACE INTO etf_product (ticker, product_url, source_url, last_verified_at) VALUES (?,?,?,?)",
             (ticker, product_url, product_url, ts),
         )
-    else:
-        con.execute("DELETE FROM etf_product WHERE ticker = ?", (ticker,))
+    # 空 product_url 时保留已有行，避免重跑结果缺少 URL 把已验证的官网地址删掉
 
     # --- holdings snapshot + details
     holdings = payload.get("holdings")
