@@ -10,9 +10,7 @@
 import argparse
 import json
 import os
-import sqlite3
 import sys
-from datetime import datetime, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
@@ -37,9 +35,6 @@ MARKET_SUFFIXES = {
     "SW": ["SW"],
     "AU": ["AX"],
 }
-
-def now():
-    return datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds")
 
 
 def market_of(filename, data):
@@ -118,22 +113,6 @@ def resolve(con, filename, data):
     return None, "etfs 表没有对应上市代码", market
 
 
-def slim_evidence(items):
-    out = []
-    if not isinstance(items, list):
-        return out
-    for it in items:
-        if not isinstance(it, dict):
-            continue
-        out.append({
-            "field": it.get("field"),
-            "url": it.get("url"),
-            "quote": it.get("quote"),
-            "verify": it.get("verify"),
-        })
-    return out
-
-
 def build_payload(filename, data, evidence_obj):
     meta = data.get("meta") if isinstance(data.get("meta"), dict) else {}
     return {
@@ -145,7 +124,7 @@ def build_payload(filename, data, evidence_obj):
         "review_status": data.get("review_status"),
         "review_flags": data.get("review_flags"),
         "evidence_check": data.get("evidence_check"),
-        "evidence": slim_evidence((evidence_obj or {}).get("evidence") if isinstance(evidence_obj, dict) else None),
+        "evidence": store.slim_evidence((evidence_obj or {}).get("evidence") if isinstance(evidence_obj, dict) else None),
         "classifier": {
             "ticker": data.get("ticker"),
             "resolved_ticker": data.get("resolved_ticker"),
@@ -177,8 +156,7 @@ def main():
     if not os.path.exists(DB):
         sys.exit("找不到数据库: " + DB)
 
-    con = sqlite3.connect(DB)
-    con.row_factory = sqlite3.Row
+    con = store.connect(DB)
     existing = len(store.list_rows(con))
 
     files = sorted(f for f in os.listdir(results_dir) if f.endswith(".json"))
@@ -217,7 +195,7 @@ def main():
 
     written = []
     if not args.dry_run:
-        ts = now()
+        ts = store.now()
         for db_ticker, info in planned.items():
             old = store.find_ticker(con, db_ticker)
             if old is not None and not args.overwrite:
@@ -227,7 +205,7 @@ def main():
             written.append(db_ticker)
 
     report = {
-        "generated_at": now(),
+        "generated_at": store.now(),
         "dry_run": args.dry_run,
         "source": results_dir,
         "result_files": len(files),

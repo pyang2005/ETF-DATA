@@ -19,6 +19,8 @@ import sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DB = os.path.join(ROOT, "data", "etfs.sqlite")
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import extension_store as store
 
 SHOW = [
     "ticker", "name", "isin", "issuer", "suffix", "exchange", "exchange_code",
@@ -36,7 +38,7 @@ def connect():
 
 
 def like(value):
-    return "%" + value.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%"
+    return "%" + store.like_escape(value) + "%"
 
 
 def search(con, args):

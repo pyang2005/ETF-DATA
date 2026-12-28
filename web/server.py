@@ -14,8 +14,6 @@ import argparse
 import html
 import json
 import os
-import re
-import sqlite3
 import sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, quote, unquote, urlparse
@@ -45,14 +43,7 @@ YES_NO = {"delisted", "primary_listing", "in_explorer"}
 
 
 def connect():
-    con = sqlite3.connect(DB, timeout=30)
-    con.row_factory = sqlite3.Row
-    return con
-
-
-def ensure_table():
-    con = connect()
-    con.close()
+    return store.connect(DB)
 
 
 def lookup(ticker):
@@ -72,7 +63,7 @@ def lookup(ticker):
                     r["ticker"]
                     for r in con.execute(
                         "SELECT ticker FROM etfs WHERE ticker LIKE ? ESCAPE '\\' COLLATE NOCASE ORDER BY ticker",
-                        (like_escape(row["ticker"]) + ".%",),
+                        (store.like_escape(row["ticker"]) + ".%",),
                     )
                 ]
             ext_data, ext_updated = store.load_extension(con, row["ticker"])
@@ -117,7 +108,7 @@ def fuzzy_candidates(con, q, limit=FUZZY_LIMIT):
     q = (q or "").strip()
     if not q:
         return [], 0
-    escaped = like_escape(q)
+    escaped = store.like_escape(q)
     prefix = escaped + "%"
     contains = "%" + escaped + "%"
     rows = [
@@ -144,10 +135,6 @@ def fuzzy_candidates(con, q, limit=FUZZY_LIMIT):
         seen.add(ticker.upper())
     rows.sort(key=lambda r: (0 if r["ticker"].upper().startswith(q.upper()) else 1, r["ticker"].upper()))
     return rows[:limit], len(rows)
-
-
-def like_escape(s):
-    return s.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
 
 
 def fmt(key, value):
@@ -278,21 +265,6 @@ def _ext_holdings_block(ext, v1):
     return "".join(out)
 
 
-def _official_url(url):
-    u = str(url or "").lower()
-    return not re.search(r"(yahoo|morningstar|etf\.com|justetf|tradingview|bloomberg|reuters|marketwatch|"
-                         r"stockanalysis|zacks|wsj|barchart|investing\.com|google\.|bing\.|fool\.com|"
-                         r"seekingalpha|schwab\.wallst)", u)
-
-
-def _norm_ev_field(f):
-    x = str(f or "").strip().lower()
-    for pref in ("dimensions.", "dimension.", "strategy.", "fund.", "record."):
-        if x.startswith(pref):
-            x = x[len(pref):]
-    return x
-
-
 def _ext_tags_block(v1, ext):
     """标签与证据：ASSET_CLASS / HOLDING_CATEGORY（逐项）/ UNDERLYING_TYPE。"""
     ext = ext if isinstance(ext, dict) else {}
@@ -307,7 +279,7 @@ def _ext_tags_block(v1, ext):
     date = date or "—"
 
     def pick(fields, keyword=None):
-        cands = [e for e in evs if _norm_ev_field(e.get("field")) in fields]
+        cands = [e for e in evs if store.norm_field(e.get("field")) in fields]
         if keyword:
             kw = str(keyword).lower()
             for e in cands:
@@ -318,20 +290,6 @@ def _ext_tags_block(v1, ext):
     def clip(txt, n=90):
         t = " ".join(str(txt or "").split())
         return t if len(t) <= n else t[: n - 1].rstrip() + "…"
-
-    def type_conf(ev, field_kind):
-        if not ev:
-            return "LOW", "—"
-        et = "HOLDINGS" if field_kind == "holding" else "PROSPECTUS"
-        verify = str(ev.get("verify") or "")
-        official = _official_url(str(ev.get("url") or ""))
-        if verify == "exact" and official and et == "HOLDINGS":
-            conf = "HIGH"
-        elif verify in ("exact", "search_exact") and official:
-            conf = "MEDIUM"
-        else:
-            conf = "LOW"
-        return conf, et
 
     rows = []
     # ASSET_CLASS
@@ -347,7 +305,7 @@ def _ext_tags_block(v1, ext):
     if ac_code == "COMMODITIES":
         ac_code = "COMMODITY"
     ev = pick({"asset_class", "asset_classes"})
-    conf, et = type_conf(ev, "asset")
+    conf, et = store.tag_conf(ev, "asset")
     rows.append(("ASSET_CLASS", ac_code, conf, et, ac_disp or (clip(ev.get("quote")) if ev else "—")))
     # HOLDING_CATEGORY (per item)
     hc = dims.get("holding_categories") if isinstance(dims.get("holding_categories"), list) else []
@@ -356,13 +314,13 @@ def _ext_tags_block(v1, ext):
     for cat in hc:
         code = hc_sing.get(str(cat), str(cat).upper())
         ev = pick({"holding_categories", "holding_category"}, keyword=str(cat))
-        conf, et = type_conf(ev, "holding")
+        conf, et = store.tag_conf(ev, "holding")
         txt = clip(ev.get("quote")) if ev else "—"
         rows.append(("HOLDING_CATEGORY", code, conf, et, txt))
     # UNDERLYING_TYPE
     ut = str(dims.get("underlying_type") or "—")
     ev = pick({"underlying_type"})
-    conf, et = type_conf(ev, "underlying")
+    conf, et = store.tag_conf(ev, "underlying")
     tt = dims.get("tracking_target")
     if ut == "Index" and isinstance(tt, str) and tt.strip() and tt.strip().lower() != "none":
         txt = "benchmark index: " + tt.strip()
@@ -940,7 +898,6 @@ def attach_extension(res, run=False, retry=False):
     return res
 
 class Handler(BaseHTTPRequestHandler):
-    server_version = "ETFData/1.0"
 
     def send_body(self, code, body, ctype):
         data = body.encode("utf-8")
@@ -985,6 +942,14 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Cache-Control", "no-store")
         self.end_headers()
 
+    def _send_result_page(self, res, params):
+        retry = params.get("retry", [""])[0] == "1"
+        fetch = params.get("fetch", [""])[0] == "1"
+        if self.command != "HEAD":
+            attach_extension(res, run=fetch or retry, retry=retry)
+        code = 404 if res["status"] == "not_found" else 200
+        self.send_body(code, render_result(res), "text/html")
+
     def do_GET(self):
         url = urlparse(self.path)
         path = url.path
@@ -995,22 +960,12 @@ class Handler(BaseHTTPRequestHandler):
                 ticker = params.get("ticker", [""])[0]
                 res = lookup(ticker)
                 res["submitted"] = submitted
-                retry = params.get("retry", [""])[0] == "1"
-                fetch = params.get("fetch", [""])[0] == "1"
-                if self.command != "HEAD":
-                    attach_extension(res, run=fetch or retry, retry=retry)
-                code = 404 if res["status"] == "not_found" else 200
-                self.send_body(code, render_result(res), "text/html")
+                self._send_result_page(res, params)
             elif path.startswith("/etf/"):
                 ticker = unquote(path[len("/etf/"):])
                 res = lookup(ticker)
                 res["submitted"] = True
-                retry = params.get("retry", [""])[0] == "1"
-                fetch = params.get("fetch", [""])[0] == "1"
-                if self.command != "HEAD":
-                    attach_extension(res, run=fetch or retry, retry=retry)
-                code = 404 if res["status"] == "not_found" else 200
-                self.send_body(code, render_result(res), "text/html")
+                self._send_result_page(res, params)
             elif path == "/api/classify":
                 res = lookup(params.get("ticker", [""])[0])
                 retry = params.get("retry", [""])[0] == "1"
@@ -1094,7 +1049,6 @@ def main():
     args = p.parse_args()
     if not os.path.exists(DB):
         sys.exit("找不到数据库: " + DB)
-    ensure_table()
     httpd = None
     for port in range(args.port, args.port + 20):
         try:

@@ -14,9 +14,7 @@ ticker 大小写不敏感，保存时统一成 etfs 表里的写法。
 import argparse
 import json
 import os
-import sqlite3
 import sys
-from datetime import datetime, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
@@ -25,16 +23,10 @@ import extension_store as store
 DB = os.path.join(ROOT, "data", "etfs.sqlite")
 
 
-def now():
-    return datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds")
-
-
 def connect():
     if not os.path.exists(DB):
         sys.exit("找不到数据库: " + DB)
-    con = sqlite3.connect(DB, timeout=30)
-    con.row_factory = sqlite3.Row
-    return con
+    return store.connect(DB)
 
 
 def canonical(con, ticker):
@@ -106,7 +98,7 @@ def main():
             t = canonical(con, it["ticker"])
             if not isinstance(it["data"], dict):
                 sys.exit("%s 的 data 不是对象，已停止" % t)
-            store.save_payload(con, t, it["data"], ts=it.get("updated_at") or now())
+            store.save_payload(con, t, it["data"], ts=it.get("updated_at") or store.now())
             n += 1
         print("已导入 %d 条" % n)
         return
@@ -115,7 +107,7 @@ def main():
         sys.exit(2)
     t = canonical(con, a.ticker)
     obj = read_json(a.file)
-    ts = now()
+    ts = store.now()
     store.save_payload(con, t, obj, ts=ts)
     print("已保存 %s 的扩展信息（%s）" % (t, ts))
 

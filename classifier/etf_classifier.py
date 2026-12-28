@@ -118,7 +118,6 @@ NON_INDEX_SUBTYPES = ["Factor Based", "Sector Based", "Thematic Based", "Fundame
                       "Broad Basket", "Other", "Unknown"]
 INDEX_SUBTYPES = ["Tracking Index", "Synthetic via Stocks"]
 COMMODITY_SUBTYPES = ["Precious Metals", "Crude Oil", "Crypto", "Broad Commodity"]
-UNDERLYING_SUBTYPES = NON_INDEX_SUBTYPES + INDEX_SUBTYPES + COMMODITY_SUBTYPES + [""]
 HOLDING_CATEGORIES = ["Stocks", "ETF", "Option", "Future", "Bond", "Commodity", "Swap"]
 ASSET_CLASS_ITEMS = ["Equities", "Fixed Income", "Commodities", "Cash"]
 ASSET_CLASSES = ASSET_CLASS_ITEMS + ["Mixed"]
@@ -457,23 +456,6 @@ def save_evidence(key: str, evidence: list, meta: dict | None = None) -> None:
     if meta:
         obj["meta"] = meta
     atomic_write_text(evidence_path(key), json.dumps(obj, ensure_ascii=False, indent=2))
-
-
-def load_evidence(key: str, record: dict | None = None) -> list:
-    """读取 evidence/<KEY>.json；兼容旧结果文件里内嵌的 evidence。"""
-    if isinstance(record, dict) and isinstance(record.get("evidence"), list):
-        return record["evidence"]
-    p = evidence_path(key)
-    if p.exists():
-        try:
-            d = json.loads(p.read_text(encoding="utf-8"))
-            if isinstance(d, dict):
-                return d.get("evidence") or []
-            if isinstance(d, list):
-                return d
-        except Exception:
-            return []
-    return []
 
 
 def cache_write(path: Path, obj) -> None:
@@ -1448,7 +1430,7 @@ def classify(raw_input: str, use_cache: bool = True, run_id: str | None = None) 
     not_etf = None
     ev_repairs = 0
     pre_repair = None
-    for step in range(MAX_STEPS):
+    for _ in range(MAX_STEPS):
         msg = chat(messages, TOOLS)
         tool_calls = msg.get("tool_calls") or []
         if tool_calls:

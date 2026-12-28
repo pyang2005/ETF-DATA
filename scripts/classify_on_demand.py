@@ -12,12 +12,11 @@ import json
 import os
 import re
 import shutil
-import sqlite3
 import subprocess
 import sys
 import threading
 import time
-from datetime import datetime, timezone
+from datetime import datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
@@ -115,10 +114,6 @@ _locks = {}
 _failures = {}
 
 
-def now():
-    return datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds")
-
-
 def lock_for(ticker):
     with _guard:
         lock = _locks.get(ticker)
@@ -129,17 +124,7 @@ def lock_for(ticker):
 
 
 def connect():
-    con = sqlite3.connect(DB, timeout=30)
-    con.row_factory = sqlite3.Row
-    return con
-
-
-def uniq(seq):
-    out = []
-    for x in seq:
-        if x not in out:
-            out.append(x)
-    return out
+    return store.connect(DB)
 
 
 def map_type(value):
@@ -182,7 +167,7 @@ def build_v1(dim, strategy=None):
         types = [TYPE_MAP[raw_type]]
     else:
         types = [raw_type] if raw_type else []
-    types = uniq(types)
+    types = store.uniq(types)
 
     subtype = dim.get("underlying_subtype")
     if "Non-index Basket" in types and subtype not in (None, ""):
@@ -198,7 +183,7 @@ def build_v1(dim, strategy=None):
             src_assets = []
         else:
             src_assets = [ac]
-    assets = uniq([ASSET_MAP.get(a, a) for a in src_assets])
+    assets = store.uniq([ASSET_MAP.get(a, a) for a in src_assets])
 
     mt = dim.get("management_type")
     dm = dim.get("decision_method")
@@ -238,22 +223,6 @@ def build_v1(dim, strategy=None):
         "management_method": mm,
         "is_FOF": raw_type == "FOF",
     }
-
-
-def slim_evidence(items):
-    out = []
-    if not isinstance(items, list):
-        return out
-    for it in items:
-        if not isinstance(it, dict):
-            continue
-        out.append({
-            "field": it.get("field"),
-            "url": it.get("url"),
-            "quote": it.get("quote"),
-            "verify": it.get("verify"),
-        })
-    return out
 
 
 def load_extension(con, ticker):
@@ -346,9 +315,6 @@ def run_classifier(query, stem, no_cache=False):
     copy_if_exists(result_path, os.path.join(run_dir, "result.json"))
     copy_if_exists(evidence_path, os.path.join(run_dir, "evidence.json"))
     stdout = proc.stdout or ""
-    # 另存本次输出，然后把分类项目里原先已有的结果恢复回去
-    with open(os.path.join(run_dir, "stdout.json"), "w", encoding="utf-8") as f:
-        f.write(stdout)
     restore(saved)
 
     record = None
@@ -427,7 +393,7 @@ def build_payload(record, evidence, source_file):
         "review_status": record.get("review_status"),
         "review_flags": record.get("review_flags"),
         "evidence_check": record.get("evidence_check"),
-        "evidence": slim_evidence(ev_items),
+        "evidence": store.slim_evidence(ev_items),
         "classifier": {
             "ticker": record.get("ticker"),
             "resolved_ticker": record.get("resolved_ticker"),
@@ -458,6 +424,27 @@ def is_delisted(etf):
         return False
 
 
+def _classify_for(key, etf, no_cache=False):
+    """运行分类脚本并校验结果；返回 (query, base, record, evidence, err)。"""
+    if etf is not None:
+        query, market, err = classifier_query(etf)
+        if err:
+            return None, None, None, None, err
+        base = base_symbol(etf["ticker"], etf.get("suffix") or "")
+    else:
+        query, market, base, err = unknown_query(key)
+        if err:
+            return None, None, None, None, err
+    record, evidence, err = run_classifier(query, result_stem(base, market), no_cache=no_cache)
+    if err:
+        return query, base, None, None, err
+    if etf is not None:
+        mismatch = same_listing(etf, record, market, base)
+        if mismatch:
+            return query, base, record, evidence, mismatch
+    return query, base, record, evidence, None
+
+
 def ensure_extension(etf, retry=False):
     """返回 dict: status = ready / filled / failed / skipped。"""
     ticker = etf["ticker"]
@@ -471,7 +458,7 @@ def ensure_extension(etf, retry=False):
             if isinstance(data, dict) and isinstance(data.get("dimensions"), dict):
                 data = dict(data)
                 data["extension_v1"] = build_v1(data["dimensions"], data.get("strategy"))
-                ts = now()
+                ts = store.now()
                 store.save_payload(con, ticker, data, ts=ts)
                 return {"status": "filled", "extension": data, "updated_at": ts}
             if data is not None:
@@ -486,20 +473,13 @@ def ensure_extension(etf, retry=False):
             if not retry and ticker in _failures:
                 return {"status": "failed", "reason": _failures[ticker]}
 
-            query, market, err = classifier_query(etf)
+            query, base, record, evidence, err = _classify_for(ticker, etf)
             if err:
                 _failures[ticker] = err
-                return {"status": "failed", "reason": err}
-            base = base_symbol(ticker, etf.get("suffix") or "")
-            stem = result_stem(base, market)
-            record, evidence, err = run_classifier(query, stem)
-            if err:
-                _failures[ticker] = err
-                return {"status": "failed", "reason": err}
-            mismatch = same_listing(etf, record, market, base)
-            if mismatch:
-                _failures[ticker] = mismatch
-                return {"status": "failed", "reason": mismatch, "elapsed_s": record.get("_elapsed_s")}
+                out = {"status": "failed", "reason": err}
+                if record is not None and record.get("_elapsed_s") is not None:
+                    out["elapsed_s"] = record.get("_elapsed_s")
+                return out
 
             # 写入前再确认没有别人先写入
             data, updated = load_extension(con, ticker)
@@ -511,7 +491,7 @@ def ensure_extension(etf, retry=False):
             run_dir = record.get("_run_dir") or ""
             source_file = os.path.relpath(os.path.join(run_dir, "result.json"), ROOT) if run_dir else "etf_classifier.py"
             payload = build_payload(record, evidence, source_file)
-            ts = now()
+            ts = store.now()
             store.save_payload(con, ticker, payload, ts=ts)
             _failures.pop(ticker, None)
             return {
@@ -589,7 +569,7 @@ def build_unknown_payload(record, evidence, source_file, outcome):
             "review_status": record.get("review_status"),
             "review_flags": record.get("review_flags"),
             "evidence_check": record.get("evidence_check"),
-            "evidence": slim_evidence(ev_items),
+            "evidence": store.slim_evidence(ev_items),
             "classifier": {
                 "ticker": record.get("ticker"),
                 "resolved_ticker": record.get("resolved_ticker"),
@@ -640,12 +620,7 @@ def ensure_unknown(ticker, retry=False):
             if not retry and key in _failures:
                 return {"status": "failed", "reason": _failures[key], "ticker": key}
 
-            query, market, base, err = unknown_query(key)
-            if err:
-                _failures[key] = err
-                return {"status": "failed", "reason": err, "ticker": key}
-            stem = result_stem(base, market)
-            record, evidence, err = run_classifier(query, stem)
+            query, base, record, evidence, err = _classify_for(key, None)
             if err:
                 _failures[key] = err
                 return {"status": "failed", "reason": err, "ticker": key}
@@ -658,7 +633,7 @@ def ensure_unknown(ticker, retry=False):
             run_dir = record.get("_run_dir") or ""
             source_file = os.path.relpath(os.path.join(run_dir, "result.json"), ROOT) if run_dir else "classifier/etf_classifier.py"
             payload = build_unknown_payload(record, evidence, source_file, outcome)
-            ts = now()
+            ts = store.now()
             store.save_payload(con, key, payload, ts=ts)
             _failures.pop(key, None)
             return {
@@ -716,26 +691,13 @@ def refresh_extension(ticker):
             if data is None:
                 return {"status": "failed", "reason": "没有已保存的扩展信息，未执行更新", "ticker": key}
 
-            if etf is not None:
-                query, market, err = classifier_query(etf)
-                if err:
-                    return {"status": "failed", "reason": err, "ticker": key}
-                base = base_symbol(key, etf.get("suffix") or "")
-            else:
-                query, market, base, err = unknown_query(key)
-                if err:
-                    return {"status": "failed", "reason": err, "ticker": key}
-            stem = result_stem(base, market)
-            record, evidence, err = run_classifier(query, stem, no_cache=True)
+            query, base, record, evidence, err = _classify_for(key, etf, no_cache=True)
             if err:
                 return {"status": "failed", "reason": err, "ticker": key}
 
             run_dir = record.get("_run_dir") or ""
             source_file = os.path.relpath(os.path.join(run_dir, "result.json"), ROOT) if run_dir else "classifier/etf_classifier.py"
             if etf is not None:
-                mismatch = same_listing(etf, record, market, base)
-                if mismatch:
-                    return {"status": "failed", "reason": mismatch, "ticker": key}
                 payload = build_payload(record, evidence, source_file)
                 if isinstance(data, dict) and data.get("in_base_library") is False:
                     payload["in_base_library"] = False
@@ -746,7 +708,7 @@ def refresh_extension(ticker):
                     return {"status": "failed", "reason": "分类结果代码 %s 与查询代码不一致" % got, "ticker": key}
                 payload = build_unknown_payload(record, evidence, source_file, outcome)
 
-            ts = now()
+            ts = store.now()
             if store.find_ticker(con, key) is None:
                 return {"status": "failed", "reason": "原扩展记录不存在，未写入", "ticker": key}
             store.save_payload(con, key, payload, ts=ts)

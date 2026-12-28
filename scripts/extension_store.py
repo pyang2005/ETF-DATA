@@ -18,7 +18,6 @@ import sqlite3
 from datetime import datetime, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SCHEMA_PATH = os.path.join(ROOT, "scripts", "schema_v2.sql")
 
 ASSET_MAP = {
     "EQUITY": "EQUITY", "EQUITIES": "EQUITY", "EQUITY ": "EQUITY",
@@ -84,13 +83,27 @@ def connect(path=None):
     return con
 
 
-def init_schema(con):
-    sql = open(SCHEMA_PATH, encoding="utf-8").read()
-    con.executescript(sql)
-    con.commit()
+def like_escape(s):
+    return s.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
 
 
-def _norm_field(f):
+def slim_evidence(items):
+    out = []
+    if not isinstance(items, list):
+        return out
+    for it in items:
+        if not isinstance(it, dict):
+            continue
+        out.append({
+            "field": it.get("field"),
+            "url": it.get("url"),
+            "quote": it.get("quote"),
+            "verify": it.get("verify"),
+        })
+    return out
+
+
+def norm_field(f):
     x = str(f or "").strip().lower()
     for pref in ("dimensions.", "dimension.", "strategy.", "fund.", "record."):
         if x.startswith(pref):
@@ -98,7 +111,7 @@ def _norm_field(f):
     return x
 
 
-def _official_url(url):
+def official_url(url):
     u = str(url or "").lower()
     return not re.search(
         r"(yahoo|morningstar|etf\.com|justetf|tradingview|bloomberg|reuters|marketwatch|"
@@ -163,7 +176,7 @@ def _holding_type_from_asset(asset, name=""):
     return None
 
 
-def _uniq(seq):
+def uniq(seq):
     out = []
     for x in seq:
         if x and x not in out:
@@ -216,7 +229,7 @@ def _pick_evidence(evidence, fields, keyword=None):
     for e in evidence or []:
         if not isinstance(e, dict):
             continue
-        if _norm_field(e.get("field")) in fields:
+        if norm_field(e.get("field")) in fields:
             cands.append(e)
     if keyword:
         kw = str(keyword).lower()
@@ -226,12 +239,12 @@ def _pick_evidence(evidence, fields, keyword=None):
     return cands[0] if cands else None
 
 
-def _tag_conf(ev, kind):
+def tag_conf(ev, kind):
     if not ev:
         return "LOW", "—"
     et = "HOLDINGS" if kind == "holding" else "PROSPECTUS"
     verify = str(ev.get("verify") or "")
-    official = _official_url(str(ev.get("url") or ""))
+    official = official_url(str(ev.get("url") or ""))
     if verify == "exact" and official and et == "HOLDINGS":
         conf = "HIGH"
     elif verify in ("exact", "search_exact") and official:
@@ -321,10 +334,10 @@ def save_payload(con, ticker, payload, ts=None):
                       map_utype(raw) if dim_code == "UNDERLYING_TYPE" else raw)
             if mapped:
                 vals.append(str(mapped))
-        vals = _uniq(vals)
+        vals = uniq(vals)
         for idx, code in enumerate(vals):
             ev = _pick_evidence(evidence, fields, keyword=keyword or code)
-            conf, et = _tag_conf(ev, kind)
+            conf, et = tag_conf(ev, kind)
             con.execute(
                 """INSERT OR REPLACE INTO etf_dim_values
                 (ticker, dimension_code, code, is_primary, confidence, evidence_type, evidence_verify,
@@ -334,9 +347,9 @@ def save_payload(con, ticker, payload, ts=None):
                  (ev or {}).get("verify"), (ev or {}).get("quote"), (ev or {}).get("url"), date, ts),
             )
         return vals
-    asset_vals = add_dim("ASSET_CLASS", _listify(v1.get("asset_class") or dims.get("asset_classes") or dims.get("asset_class")),
-                         {"asset_class", "asset_classes"}, "asset")
-    hold_vals = add_dim("HOLDING_CATEGORY", _listify(v1.get("holding_categories")), {"holding_categories", "holding_category"}, "holding")
+    add_dim("ASSET_CLASS", _listify(v1.get("asset_class") or dims.get("asset_classes") or dims.get("asset_class")),
+            {"asset_class", "asset_classes"}, "asset")
+    add_dim("HOLDING_CATEGORY", _listify(v1.get("holding_categories")), {"holding_categories", "holding_category"}, "holding")
     utype_vals = add_dim("UNDERLYING_TYPE", _listify(v1.get("underlying_type") or dims.get("underlying_type")),
                          {"underlying_type"}, "underlying")
 
