@@ -771,6 +771,8 @@ def refresh_extension(ticker):
             data, updated = load_extension(con, key)
             if data is None:
                 return {"status": "failed", "reason": "没有已保存的扩展信息，未执行更新", "ticker": key}
+            if data.get("is_etf") is False or data.get("lookup_outcome") == "not_etf":
+                return {"status": "failed", "reason": "不是 ETF，不执行数据搜索", "ticker": key}
 
             query, base, record, evidence, err = _classify_for(key, etf, no_cache=True)
             if err:

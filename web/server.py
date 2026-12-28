@@ -359,9 +359,9 @@ def render_extension_v1(v1, ext=None):
         )
 
     pair(
-        "underlying_type",
+        "Underlying Type",
         ext_text(v1.get("underlying_type")),
-        "is_FOF",
+        "Is FOF",
         ext_text(v1.get("is_FOF")),
     )
     if any(str(t) == "Non-index Basket" for t in types):
@@ -370,23 +370,23 @@ def render_extension_v1(v1, ext=None):
             % ext_text(v1.get("selected_factor_or_sector"))
         )
     pair(
-        "tracking_target",
+        "Tracking Target",
         ext_text(v1.get("tracking_target")),
-        "asset_class",
+        "Asset Class",
         ext_text(v1.get("asset_class")),
     )
     pair(
-        "current holding",
+        "Current Holding",
         ext_text(holdings.get("current_holding")),
         "Permit Holding",
         ext_text(holdings.get("permit_holding")),
     )
     rows.append(
-        "<tr><th>management_method</th><td>%s</td><th></th><td></td></tr>"
+        "<tr><th>Management Method</th><td>%s</td><th></th><td></td></tr>"
         % ext_text(v1.get("management_method"))
     )
     rows.append(
-        '<tr class="full"><th>underlying_detail</th><td colspan="3">%s</td></tr>'
+        '<tr class="full"><th>Underlying Detail</th><td colspan="3">%s</td></tr>'
         % ext_text(v1.get("underlying_detail"))
     )
     return ('<h3 class="sub-title">六维分类</h3>'
@@ -431,7 +431,7 @@ input[type=text]{flex:1;font-size:14px;padding:9px 12px;border:1px solid #D9DEE5
 input[type=text]:focus{border-color:#0027EE;box-shadow:0 0 0 3px rgba(0,39,238,.08)}
 button{font-size:13px;padding:9px 18px;border:0;border-radius:8px;background:#0027EE;color:#fff;cursor:pointer}
 button:hover{background:#0021c8}
-button[disabled]{opacity:.6;cursor:default}
+button[disabled]{background:#D9DEE5;color:#6B7684;opacity:1;cursor:not-allowed}
 .card{background:#fff;border:1px solid #D9DEE5;border-radius:10px;padding:14px 18px 10px;margin:0 0 15px}
 .card-title{font-size:16px;font-weight:700;color:#1C2430;margin:0 0 8px;line-height:1.4}
 .sub-title{font-size:14px;font-weight:600;color:#1C2430;margin:14px 0 4px}
@@ -594,10 +594,15 @@ def update_error_for(ticker):
         return _update_errors.get(ticker)
 
 
-def extension_heading(ticker, show_button):
-    """扩展信息标题行；show_button 时在最右侧放「更新数据」。"""
+def extension_heading(ticker, show_button, disabled=False):
+    """扩展信息标题行；show_button 时在最右侧放「更新数据」；disabled 时按钮置灰不可点击。"""
     if not show_button:
         return '<h2 class="card-title">扩展信息</h2>'
+    if disabled:
+        return (
+            '<div class="ext-head"><h2 class="card-title">扩展信息</h2>'
+            '<button type="button" disabled title="不是 ETF，不执行数据搜索">更新数据</button></div>'
+        )
     return (
         '<div class="ext-head"><h2 class="card-title">扩展信息</h2>'
         '<form method="post" action="/update" '
@@ -851,7 +856,8 @@ def render_saved_unknown(res):
     etf = identity_from_extension(ticker, ext)
     out.append(fund_info_card(etf, res))
     out.append('<section class="card">')
-    out.append(extension_heading(ticker, True))
+    non_etf = ext.get("is_etf") is False or outcome == "not_etf"
+    out.append(extension_heading(ticker, True, disabled=non_etf))
     out.append(update_error_notice(ticker))
     v1 = ext.get("extension_v1") if isinstance(ext, dict) else None
     if isinstance(v1, dict) and ext.get("is_etf") is not False:
