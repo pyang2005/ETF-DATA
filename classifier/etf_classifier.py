@@ -38,7 +38,7 @@ CACHE_DIR = ROOT / "cache"
 RESULTS_DIR = ROOT / "results"
 EVIDENCE_DIR = ROOT / "evidence"
 
-SCHEMA_VERSION = "2026-12-27.16"
+SCHEMA_VERSION = "2026-12-28.17"
 
 # Bloomberg 交易所代码 → 实际交易所（避免把 CN 当中国、NL 当荷兰等）
 BLOOMBERG_MARKETS = {
@@ -131,6 +131,7 @@ REPLICATION_METHODS = ["Physical", "Synthetic", "Mixed", "Unknown"]
 RESET_FREQUENCIES = ["Daily", "Monthly", "Quarterly", "None", "Unknown"]
 NON_ETF_TYPES = ["common stock", "preferred stock", "bond", "convertible bond", "warrant",
                  "future", "fund(非ETF)", "other", "unknown"]
+OTHER_LISTING_TICKER_RE = re.compile(r"^[A-Z0-9][A-Z0-9.\-]{0,19}\.[A-Z]{1,4}$")
 
 # Bloomberg 市场后缀 → 交易所关键字（用于校验模型给出的 exchange 与输入市场一致）
 MARKET_EXCHANGE_PATTERNS = {
@@ -272,9 +273,10 @@ SYSTEM_PROMPT = """你是「全球 ETF 分类研究员」。你可以调用工�
 1. 只依据工具返回的内容作答，禁止凭训练记忆编造。必须先实际调用 web_search（≥1 次）与 fetch_url（≥1 次）才能作答。
 2. 每个分类字段都要在 evidence 中有对应 url 与**原文引文**：从抓取到的正文/搜索结果中逐字摘录 10~200 字符（不得改写、不要加省略号、不要合并多处）。
 3. 先确认标的身份与类型：必须是交易所上市交易的 ETF/ETP（投资信托/基金）。命中普通股、债券、商品期货等非 ETF 标的时，禁止输出分类，改为只输出：
-   {"is_etf": false, "instrument_type": "common stock|preferred stock|bond|convertible bond|warrant|future|fund(非ETF)|other|unknown", "ticker": "...", "name": "...", "exchange": "...", "isin": "...", "reason": "为何判定不是 ETF", "evidence": [{"field": "instrument_type", "url": "...", "quote": "..."}]}
+   {"is_etf": false, "instrument_type": "common stock|preferred stock|bond|convertible bond|warrant|future|fund(非ETF)|other|unknown", "ticker": "...", "name": "...", "exchange": "...", "isin": "...", "reason": "为何判定不是 ETF", "other_listings": [{"ticker": "0068M0.KS", "exchange": "Korea Exchange (KRX)", "name": "KODEX ...", "isin": "KR70068M0007"}], "evidence": [{"field": "instrument_type", "url": "...", "quote": "..."}, {"field": "other_listings", "url": "...", "quote": "..."}]}
    确认是 ETF 时，在最终 JSON 顶层加 "is_etf": true。若交易所没有该代码的 ETF 记录，也要查清该代码在该市场实际是什么工具（普通股/债务证券含可换股债券/权证/期货等，交易所证券列表、债务证券页、权证页都要看），instrument_type 要具体，不要只写 unknown。
-4. 代码与市场必须严格一致：ticker 必须与输入完全一致（不得改写或换标的）；exchange 必须属于用户给出的交易所代码对应的市场（例如 CN=加拿大 TSX/TSXV/Cboe Canada，NL=尼日利亚 NGX，NA=荷兰 Euronext Amsterdam，SW=瑞士 SIX，KS=韩国 KRX，TT=台湾 TWSE/TPEx，JP=东京 TSE，HK=港交所，LN=伦敦 LSE，AU=澳洲 ASX，US=美国）。在该市场查不到就在 missing_reason 说明，**不得改判到其他国家的同名标的**。
+   **other_listings（非 ETF 输出时必填，没有其他市场线索就给 []）**：如果该代码在当前查询市场查不到，但你在其他市场找到了同一只基金/同一证券，把其他市场的上市代码列出来：ticker 用「基础代码.交易所后缀」写法（Yahoo Finance 后缀：韩国 KRX=.KS、KOSDAQ=.KQ、台湾 TWSE=.TW / TPEx=.TWO、日本 TSE=.T、香港 HKEX=.HK、加拿大 TSX=.TO / TSXV=.V / Cboe Canada=.NE、英国 LSE=.L、澳洲 ASX=.AX、上海=.SS、深圳=.SZ、Xetra=.DE、法兰克福=.F、巴黎=.PA、阿姆斯特丹=.AS、米兰=.MI、瑞士 SIX=.SW）；每项给 ticker、exchange、name、isin（未知填 null），必须来自本轮检索/抓取到的官方来源，并在 evidence 中至少加一条 field="other_listings" 的原文引文。**不得凭记忆或猜测填写**；没有任何其他市场线索时填 []。注意：即使找到了其他市场代码，is_etf 仍按输入市场的结论填 false，ticker 仍填输入的代码，不得改判或替换 ticker。
+4. 代码与市场必须严格一致：ticker 必须与输入完全一致（不得改写或换标的）；exchange 必须属于用户给出的交易所代码对应的市场（例如 CN=加拿大 TSX/TSXV/Cboe Canada，NL=尼日利亚 NGX，NA=荷兰 Euronext Amsterdam，SW=瑞士 SIX，KS=韩国 KRX，TT=台湾 TWSE/TPEx，JP=东京 TSE，HK=港交所，LN=伦敦 LSE，AU=澳洲 ASX，US=美国）。在该市场查不到就在 missing_reason 说明，**不得改判到其他国家的同名标的**（其他市场上市代码只能写进 other_listings，不能改 ticker/is_etf）。
 5. 来源优先级：① 招募说明书 prospectus / 基金合同 ② 发行商官网产品页与 fact sheet ③ 交易所/监管文件 ④ ETF.com、justETF、Morningstar、Yahoo 仅作线索，必须回到 ①-③ 确认。搜索摘要不能直接当结论。ISIN 必须来自交易所/监管/发行商官方文件（且国别前缀与市场一致），无法确认就填 null。**中期/年度报告的持仓（INVESTMENT PORTFOLIO / Schedule of Investments / Portfolio of Investments）通常在 PDF 中后部（常见第 10 页以后），PDF 抓取正文会被截断：若工具返回提示正文已截断，必须核对报告后部的 Listed futures contracts / Listed options / Listed investment funds / Swaps 等行项目（可搜索报告全文或换抓含持仓表的页面/文件），不能只依据 Top 10 Holdings 或报告前部文字就判定没有 Future/Option/ETF；抓取结果里的持仓段落摘录也要读完再下结论。**
 6. 先构造 2-4 个查询，最多 5 次搜索 + 4 次抓取；仍无法确认则填 UNKNOWN 并在 missing_reason 说明。
 7. 枚举值必须逐字一致（大小写一致），不得自造。
@@ -1081,6 +1083,39 @@ def validate_not_etf(obj: dict, ctx: dict | None = None) -> list[str]:
                 errs.append(f"evidence[{i}] 缺少 url 或 quote")
             elif len(str(e.get("quote"))) > 200:
                 errs.append(f"evidence[{i}] quote 超过 200 字符")
+    ol = obj.get("other_listings")
+    if ol is None:
+        ol = []
+    if not isinstance(ol, list):
+        errs.append("other_listings 必须是数组（没有其他市场线索时填 []）")
+    else:
+        if len(ol) > 10:
+            errs.append("other_listings 最多 10 条")
+        seen = set()
+        main_ticker = str(obj.get("ticker") or "").strip().upper()
+        for i, item in enumerate(ol):
+            if not isinstance(item, dict):
+                errs.append(f"other_listings[{i}] 不是对象")
+                continue
+            tk = str(item.get("ticker") or "").strip().upper()
+            if not OTHER_LISTING_TICKER_RE.match(tk):
+                errs.append(f"other_listings[{i}].ticker 必须形如 0068M0.KS（基础代码.交易所后缀），当前 {item.get('ticker')!r}")
+            if tk and tk == main_ticker:
+                errs.append(f"other_listings[{i}] 与输入 ticker 相同")
+            if tk in seen:
+                errs.append(f"other_listings[{i}] 重复: {tk}")
+            seen.add(tk)
+            if not str(item.get("exchange") or "").strip():
+                errs.append(f"other_listings[{i}] 缺少 exchange")
+            if not str(item.get("name") or "").strip():
+                errs.append(f"other_listings[{i}] 缺少 name")
+            ii = item.get("isin")
+            if ii and not re.fullmatch(r"[A-Z]{2}[A-Z0-9]{9}\d", str(ii).strip().upper()):
+                errs.append(f"other_listings[{i}].isin 格式非法: {ii!r}")
+        if ol:
+            flds = {normalize_field(e.get("field") or "") for e in (ev if isinstance(ev, list) else []) if isinstance(e, dict)}
+            if "other_listings" not in flds:
+                errs.append("other_listings 非空时，evidence 必须包含 field='other_listings' 的原文引文")
     if "n_search" in ctx and ctx["n_search"] < 1:
         errs.append("未执行 web_search：必须先实际检索再作答")
     return errs
@@ -1546,6 +1581,16 @@ def classify(raw_input: str, use_cache: bool = True, run_id: str | None = None) 
             "exchange": not_etf.get("exchange") or "",
             "isin": not_etf.get("isin"),
             "reason": not_etf.get("reason") or "该代码对应标的不是 ETF",
+            "other_listings": [
+                {
+                    "ticker": str(item.get("ticker") or "").strip().upper(),
+                    "exchange": str(item.get("exchange") or "").strip(),
+                    "name": str(item.get("name") or "").strip(),
+                    "isin": (str(item.get("isin")).strip().upper() if item.get("isin") else None),
+                }
+                for item in (not_etf.get("other_listings") or [])
+                if isinstance(item, dict) and OTHER_LISTING_TICKER_RE.match(str(item.get("ticker") or "").strip().upper())
+            ],
             "evidence": ev,
             "evidence_check": ev_check,
             "review_status": "non_etf",

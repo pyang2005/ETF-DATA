@@ -112,6 +112,8 @@ ASSET_MAP = {
 _guard = threading.Lock()
 _locks = {}
 _failures = {}
+SUGGESTION_TTL_S = 6 * 3600
+_suggestions = {}
 
 
 def lock_for(ticker):
@@ -521,6 +523,60 @@ def plausible_ticker(ticker):
     return bool(t) and bool(TICKER_RE.match(t)) and t.count(".") <= 1
 
 
+def clean_other_listings(key, record):
+    """过滤分类器给出的其他市场候选：后缀必须在 SUFFIX_TO_MARKET，去重并排除输入自身。"""
+    out = []
+    seen = {normalize_ticker(key)}
+    for item in (record.get("other_listings") or []):
+        if not isinstance(item, dict):
+            continue
+        tk = normalize_ticker(str(item.get("ticker") or ""))
+        if "." not in tk or tk in seen:
+            continue
+        base, suffix = tk.rsplit(".", 1)
+        if not base or suffix not in SUFFIX_TO_MARKET:
+            continue
+        seen.add(tk)
+        out.append({
+            "ticker": tk,
+            "exchange": str(item.get("exchange") or "").strip(),
+            "name": str(item.get("name") or "").strip(),
+            "isin": item.get("isin") or None,
+        })
+    return out
+
+
+def remember_suggestion(key, payload):
+    now_ts = time.time()
+    with _guard:
+        _suggestions[normalize_ticker(key)] = {"ts": now_ts, "payload": payload}
+        for k in [k for k, v in _suggestions.items() if now_ts - v["ts"] > SUGGESTION_TTL_S]:
+            _suggestions.pop(k, None)
+
+
+def cached_suggestion(ticker):
+    key = normalize_ticker(ticker)
+    with _guard:
+        entry = _suggestions.get(key)
+        if entry is None:
+            return None
+        if time.time() - entry["ts"] > SUGGESTION_TTL_S:
+            _suggestions.pop(key, None)
+            return None
+        return entry["payload"]
+
+
+def drop_bare_not_etf(con, base):
+    """带后缀的分类成功后，删除该基础代码此前保存的无后缀 not_etf 误判行。"""
+    con.execute(
+        "DELETE FROM security_lookup WHERE ticker = ? COLLATE NOCASE AND lookup_outcome = 'not_etf'",
+        (base,),
+    )
+    con.commit()
+    with _guard:
+        _suggestions.pop(base, None)
+
+
 def unknown_query(ticker):
     """基础库没有的代码：无后缀按美国市场，有后缀按已支持的市场代码。"""
     t = normalize_ticker(ticker)
@@ -619,6 +675,10 @@ def ensure_unknown(ticker, retry=False):
                 }
             if not retry and key in _failures:
                 return {"status": "failed", "reason": _failures[key], "ticker": key}
+            if not retry:
+                cached = cached_suggestion(key)
+                if cached:
+                    return cached
 
             query, base, record, evidence, err = _classify_for(key, None)
             if err:
@@ -630,11 +690,32 @@ def ensure_unknown(ticker, retry=False):
                 return {"status": "ready", "extension": data, "updated_at": updated, "ticker": key}
 
             outcome = classify_outcome(record)
+            if "." not in key and outcome in ("not_etf", "unconfirmed"):
+                raw_other = record.get("other_listings") if isinstance(record.get("other_listings"), list) else []
+                suggestions = clean_other_listings(key, record)
+                if suggestions:
+                    payload = {
+                        "status": "suggested",
+                        "ticker": key,
+                        "query": query,
+                        "reason": record.get("reason"),
+                        "instrument_type": record.get("instrument_type"),
+                        "other_listings": suggestions,
+                    }
+                    remember_suggestion(key, payload)
+                    _failures.pop(key, None)
+                    return dict(payload, elapsed_s=record.get("_elapsed_s"))
+                if raw_other:
+                    err = "分类器给出了其他市场代码但后缀不受支持，未保存"
+                    _failures[key] = err
+                    return {"status": "failed", "reason": err, "ticker": key}
             run_dir = record.get("_run_dir") or ""
             source_file = os.path.relpath(os.path.join(run_dir, "result.json"), ROOT) if run_dir else "classifier/etf_classifier.py"
             payload = build_unknown_payload(record, evidence, source_file, outcome)
             ts = store.now()
             store.save_payload(con, key, payload, ts=ts)
+            if "." in key and outcome == "classified":
+                drop_bare_not_etf(con, key.rsplit(".", 1)[0])
             _failures.pop(key, None)
             return {
                 "status": "filled",
@@ -712,6 +793,8 @@ def refresh_extension(ticker):
             if store.find_ticker(con, key) is None:
                 return {"status": "failed", "reason": "原扩展记录不存在，未写入", "ticker": key}
             store.save_payload(con, key, payload, ts=ts)
+            if etf is None and "." in key and payload.get("lookup_outcome") == "classified":
+                drop_bare_not_etf(con, key.rsplit(".", 1)[0])
             _failures.pop(key, None)
             return {
                 "status": "updated",

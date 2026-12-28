@@ -181,6 +181,7 @@ sqlite3 data/etfs.sqlite "SELECT ticker, name FROM etfs WHERE isin = 'US92290836
   - ticker 精确匹配，大小写不敏感；带后缀代码直接输入（如 `0LMF.L`）
   - 无精确匹配时列出包含该字符串的候选代码
   - 基础库不存在但已保存分类结果的 ticker 也能展示
+  - 无后缀查询被判定为非 ETF、但分类器识别到其他市场上市代码时**不写入本地库**，页面提示可能代码（如 `0068M0` → `0068M0.KS`，来自分类器 `other_listings`，内存缓存 6 小时）；点击后带后缀重新查询，成功才落库
 - **接口**：
   - `GET /?ticker=XXX` 或 `/etf/XXX`：网页
   - `GET /api/etf?ticker=XXX`：基础信息 + 扩展信息 JSON
@@ -252,6 +253,7 @@ cd ..
 3. 结果写入 `etf_classification`、`etf_dim_values`、`etf_dim_attributes`、`etf_holding_snapshot` / `etf_holding_detail`、`etf_product` 等表；
 4. 同一 ticker 有进程内互斥锁，刷新页面不会重复启动分类进程；
 5. 已保存分类结果的 ticker 不会自动重复分类；页面「更新数据」可强制重跑。
+6. 基础库没有的 ticker：无后缀查询被判定为非 ETF、但分类器给出 `other_listings`（其他市场代码，如 `0068M0` → `0068M0.KS`）时**不写库**，仅在进程内缓存 6 小时并提示点击带后缀重查；带后缀查询成功后才写入扩展表，并删除同 base 的裸代码 `not_etf` 旧行。
 
 运行副本保存在 `data/classifier_runs/`。`classifier/results/`、`classifier/evidence/`、`classifier/cache/` 由分类器按需创建。
 

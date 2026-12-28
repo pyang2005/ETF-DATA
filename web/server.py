@@ -662,6 +662,8 @@ def render_result(res):
         return page("".join(out))
     if status == "saved_unknown":
         return render_saved_unknown(res)
+    if status == "suggested":
+        return render_suggested(res)
     if status == "not_found":
         if res.get("extension_pending") or res.get("extension_error"):
             return render_unknown_pending(res)
@@ -794,6 +796,36 @@ def render_unknown_pending(res):
     return page("".join(out), html.escape(q) + " - ETF 查询")
 
 
+def render_suggested(res):
+    q = res["query"]
+    items = res.get("suggestions") or []
+    out = [header(q)]
+    out.append(
+        '<div class="notice">基础库中没有 Ticker「%s」。按当前市场没有查到它，'
+        '但分类结果识别到其他市场的可能代码（本次结果未保存）：</div>'
+        % html.escape(q)
+    )
+    out.append("<ul>")
+    for it in items:
+        tk = it.get("ticker") or ""
+        meta = "　".join(
+            x for x in (
+                html.escape(it.get("name") or ""),
+                html.escape(it.get("exchange") or ""),
+                html.escape(it.get("isin") or ""),
+            ) if x
+        )
+        out.append('<li><a href="/?ticker=%s">%s</a>　%s</li>' % (quote(tk), html.escape(tk), meta))
+    out.append("</ul>")
+    out.append('<p class="small">点击上面的代码会带上交易所后缀重新查询；查询成功后才会保存到本地。</p>')
+    if res.get("suggestion_reason"):
+        out.append(
+            '<details><summary class="small">分类器说明</summary><p class="small">%s</p></details>'
+            % html.escape(str(res["suggestion_reason"]))
+        )
+    return page("".join(out), html.escape(q) + " - ETF 查询")
+
+
 def render_saved_unknown(res):
     ticker = res.get("ticker") or res["query"]
     ext = res.get("extension") if isinstance(res.get("extension"), dict) else {}
@@ -850,6 +882,15 @@ def needs_extension(res):
     return True
 
 
+def _apply_suggestion(res, payload):
+    res["status"] = "suggested"
+    res["suggestions"] = payload.get("other_listings") or []
+    res["suggestion_reason"] = payload.get("reason")
+    res["ticker"] = payload.get("ticker") or res.get("query")
+    res.pop("extension_pending", None)
+    res.pop("extension_error", None)
+
+
 def attach_extension(res, run=False, retry=False):
     """页面先展示基础信息；真正分类由 /api/classify 执行。run=True 时同步获取。"""
     if res.get("status") == "found" and classify_on_demand.is_delisted(res.get("etf")):
@@ -862,6 +903,10 @@ def attach_extension(res, run=False, retry=False):
     if res.get("status") == "not_found":
         ticker = classify_on_demand.normalize_ticker(res.get("query"))
         if not run:
+            cached = classify_on_demand.cached_suggestion(ticker)
+            if cached:
+                _apply_suggestion(res, cached)
+                return res
             reason = classify_on_demand.failure_reason(ticker)
             if reason and not retry:
                 res["extension_error"] = reason
@@ -869,7 +914,9 @@ def attach_extension(res, run=False, retry=False):
                 res["extension_pending"] = True
             return res
         outcome = classify_on_demand.ensure_unknown(ticker, retry=retry)
-        if outcome.get("status") in ("ready", "filled"):
+        if outcome.get("status") == "suggested":
+            _apply_suggestion(res, outcome)
+        elif outcome.get("status") in ("ready", "filled"):
             res["status"] = "saved_unknown"
             res["ticker"] = outcome.get("ticker") or ticker
             res["extension"] = outcome.get("extension")
@@ -974,8 +1021,8 @@ class Handler(BaseHTTPRequestHandler):
                 ticker_out = None
                 if res.get("status") == "found":
                     ticker_out = res["etf"]["ticker"]
-                elif res.get("status") == "saved_unknown":
-                    ticker_out = res.get("ticker")
+                elif res.get("status") in ("saved_unknown", "suggested"):
+                    ticker_out = res.get("ticker") or res.get("query")
                 payload = {
                     "status": res.get("status"),
                     "ticker": ticker_out,
@@ -983,8 +1030,9 @@ class Handler(BaseHTTPRequestHandler):
                     "extension_error": res.get("extension_error"),
                     "has_extension_v1": isinstance(res.get("extension"), dict) and isinstance(res["extension"].get("extension_v1"), dict),
                     "lookup_outcome": res["extension"].get("lookup_outcome") if isinstance(res.get("extension"), dict) else None,
+                    "suggestions": res.get("suggestions") or [],
                 }
-                code = 200 if res["status"] in ("found", "saved_unknown", "candidates") else {"not_found": 404, "empty": 400}.get(res["status"], 400)
+                code = 200 if res["status"] in ("found", "saved_unknown", "suggested", "candidates") else {"not_found": 404, "empty": 400}.get(res["status"], 400)
                 self.send_body(code, json.dumps(payload, ensure_ascii=False, indent=2), "application/json")
             elif path == "/api/suggest":
                 q = (params.get("q", [""])[0] or "").strip()
@@ -1010,7 +1058,7 @@ class Handler(BaseHTTPRequestHandler):
                 res = lookup(params.get("ticker", [""])[0])
                 if res["status"] in ("found", "not_found") and self.command != "HEAD":
                     attach_extension(res, run=True, retry=params.get("retry", [""])[0] == "1")
-                code = {"found": 200, "saved_unknown": 200, "candidates": 200, "not_found": 404, "empty": 400}[res["status"]]
+                code = {"found": 200, "saved_unknown": 200, "suggested": 200, "candidates": 200, "not_found": 404, "empty": 400}[res["status"]]
                 self.send_body(code, json.dumps(res, ensure_ascii=False, indent=2), "application/json")
             elif path == "/health":
                 self.send_body(200, "ok", "text/plain")
