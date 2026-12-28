@@ -742,10 +742,13 @@ def render_result(res):
     v1 = None
     if isinstance(res["extension"], dict):
         v1 = res["extension"].get("extension_v1")
-    show_update = isinstance(v1, dict) and not res.get("extension_pending")
+    delisted_notice = res.get("delisted_notice")
+    show_update = isinstance(v1, dict) and not res.get("extension_pending") and not delisted_notice
     out.append('<section class="card">')
     out.append(extension_heading(etf["ticker"], show_update))
     out.append(update_error_notice(etf["ticker"]))
+    if delisted_notice:
+        out.append('<div class="notice">%s</div>' % html.escape(delisted_notice))
     if res.get("extension_pending"):
         out.append('<div class="notice">正在获取扩展信息，通常需要几十秒到一两分钟，请稍候。</div>')
         t = quote(etf["ticker"])
@@ -769,7 +772,8 @@ def render_result(res):
             % quote(etf["ticker"])
         )
     elif not isinstance(v1, dict):
-        out.append('<p class="muted">尚未维护</p>')
+        if not delisted_notice:
+            out.append('<p class="muted">尚未维护</p>')
     else:
         out.append(render_extension_v1(v1, res.get("extension") if isinstance(res.get("extension"), dict) else None))
         out.append(
@@ -890,6 +894,11 @@ def needs_extension(res):
 
 def attach_extension(res, run=False, retry=False):
     """页面先展示基础信息；真正分类由 /api/classify 执行。run=True 时同步获取。"""
+    if res.get("status") == "found" and classify_on_demand.is_delisted(res.get("etf")):
+        res["delisted_notice"] = classify_on_demand.DELISTED_REASON
+        res.pop("extension_pending", None)
+        res.pop("extension_error", None)
+        return res
     if not needs_extension(res):
         return res
     if res.get("status") == "not_found":
@@ -966,7 +975,7 @@ class Handler(BaseHTTPRequestHandler):
         except Exception as exc:  # noqa: BLE001
             outcome = {"status": "failed", "reason": "更新出错：%s" % exc, "ticker": ticker}
         key = outcome.get("ticker") or ticker
-        if outcome.get("status") == "updated":
+        if outcome.get("status") in ("updated", "delisted"):
             remember_update_error(key, None)
         else:
             remember_update_error(key, outcome.get("reason") or "未知原因")
@@ -1015,6 +1024,7 @@ class Handler(BaseHTTPRequestHandler):
                 payload = {
                     "status": res.get("status"),
                     "ticker": ticker_out,
+                    "delisted": bool(res.get("delisted_notice")),
                     "extension_error": res.get("extension_error"),
                     "has_extension_v1": isinstance(res.get("extension"), dict) and isinstance(res["extension"].get("extension_v1"), dict),
                     "lookup_outcome": res["extension"].get("lookup_outcome") if isinstance(res.get("extension"), dict) else None,

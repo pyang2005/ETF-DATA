@@ -447,6 +447,17 @@ def build_payload(record, evidence, source_file):
     return payload
 
 
+DELISTED_REASON = "该 ETF 已退市，不会执行数据搜索"
+
+
+def is_delisted(etf):
+    """etfs.delisted == 1 表示该 ETF 已退市。"""
+    try:
+        return int((etf or {}).get("delisted") or 0) == 1
+    except (TypeError, ValueError):
+        return False
+
+
 def ensure_extension(etf, retry=False):
     """返回 dict: status = ready / filled / failed / skipped。"""
     ticker = etf["ticker"]
@@ -468,6 +479,9 @@ def ensure_extension(etf, retry=False):
                     "status": "failed",
                     "reason": "已有扩展记录但没有可用的分类维度，未覆盖",
                 }
+
+            if is_delisted(etf):
+                return {"status": "delisted", "reason": DELISTED_REASON}
 
             if not retry and ticker in _failures:
                 return {"status": "failed", "reason": _failures[ticker]}
@@ -688,6 +702,9 @@ def refresh_extension(ticker):
                 key = stored
     finally:
         con.close()
+
+    if etf is not None and is_delisted(etf):
+        return {"status": "delisted", "reason": DELISTED_REASON, "ticker": key}
 
     lock = lock_for(key)
     if not lock.acquire(blocking=False):
